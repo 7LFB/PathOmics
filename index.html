@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>病理图像深度学习分析课程</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-microscope"></i>
+                <span>病理DL课程</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#modules">模块</a></li>
+                <li><a href="#resources">资源</a></li>
+                <li><a href="https://github.com/yourusername/pathology-dl-course" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>🔬 病理图像深度学习分析</h1>
+            <p class="subtitle">从预处理到任务实现的完整教程</p>
+            <div class="hero-buttons">
+                <a href="#modules" class="btn btn-primary">开始学习</a>
+                <a href="https://github.com/yourusername/pathology-dl-course" class="btn btn-secondary">
+                    <i class="fab fa-github"></i> 查看代码
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 流程图 -->
+    <section class="pipeline">
+        <div class="container">
+            <h2>完整分析流程</h2>
+            <div class="pipeline-flow">
+                <div class="pipeline-step">
+                    <div class="step-icon">1</div>
+                    <h3>预处理</h3>
+                    <p>WSI读取、染色标准化、Patch提取</p>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon">2</div>
+                    <h3>特征提取</h3>
+                    <p>CNN/ViT特征提取器</p>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon">3</div>
+                    <h3>特征处理</h3>
+                    <p>归一化、注意力、降维</p>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon">4</div>
+                    <h3>特征聚合</h3>
+                    <p>MIL、Attention-MIL</p>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon">5</div>
+                    <h3>最终任务</h3>
+                    <p>分类、预测、检测</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 模块详情 -->
+    <section id="modules" class="modules">
+        <div class="container">
+            <h2>课程模块</h2>
+            
+            <!-- 模块1: 预处理 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-number">01</span>
+                    <h3>预处理 (Preprocessing)</h3>
+                </div>
+                <div class="module-content">
+                    <div class="module-topics">
+                        <div class="topic">
+                            <i class="fas fa-file-image"></i>
+                            <div>
+                                <h4>WSI读取</h4>
+                                <p>使用OpenSlide读取全切片图像</p>
+                            </div>
+                        </div>
+                        <div class="topic">
+                            <i class="fas fa-palette"></i>
+                            <div>
+                                <h4>染色标准化</h4>
+                                <p>Macenko、Reinhard等方法</p>
+                            </div>
+                        </div>
+                        <div class="topic">
+                            <i class="fas fa-crop"></i>
+                            <div>
+                                <h4>Patch提取</h4>
+                                <p>滑窗、组织检测、采样策略</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="module-code">
+                        <pre><code class="language-python">import openslide
+from histolab.slide import Slide
+
+# 读取WSI
+slide = openslide.open_slide("sample.svs")
+# 获取缩略图
+thumbnail = slide.get_thumbnail((1000, 1000))
+
+# 提取Patches
+from histolab.tiler import GridTiler
+tiler = GridTiler(tile_size=(224, 224))
+tiler.extract(slide)</code></pre>
+                    </div>
+                    <a href="docs/preprocessing.md" class="module-link">查看详细文档 →</a>
+                </div>
+            </div>
+
+            <!-- 模块2: 特征提取 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-number">02</span>
+                    <h3>特征提取 (Feature Extraction)</h3>
+                </div>
+                <div class="module-content">
+                    <div class="module-topics">
+                        <div class="topic">
+                            <i class="fas fa-brain"></i>
+                            <div>
+                                <h4>CNN特征提取</h4>
+                                <p>ResNet50, EfficientNet</p>
+                            </div>
+                        </div>
+                        <div class="topic">
+                            <i class="fas fa-project-diagram"></i>
+                            <div>
+                                <h4>Vision Transformer</h4>
+                                <p>ViT, Swin Transformer</p>
+                            </div>
+                        </div>
+                        <div class="topic">
+                            <i class="fas fa-hospital"></i>
+                            <div>
+                                <h4>病理专用模型</h4>
+                                <p>CTransPath, UNI, CONCH</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="module-code">
+                        <pre><code class="language-python">import torch
+import torchvision.models as models
+
+# 加载预训练ResNet
+model = models.resnet50(pretrained=True)
+model = torch.nn.Sequential(*list(model.children())[:-1])
+
+# 提取特征
+with torch.no_grad():
+    features = model(patches)  # [N, 2048]</code></pre>
+                    </div>
+                    <a href="docs/feature_extraction.md" class="module-link">查看详细文档 →</a>
+                </div>
+            </div>
+
+            <!-- 模块3: 特征处理 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-number">03</span>
+                    <h3>特征处理 (Feature Processing)</h3>
+                </div>
+                <div class="module-content">
+                    <div class="module-topics">
+                        <div class="topic">
+                            <i class="fas fa-balance-scale"></i>
+                            <div>
+                                <h4>特征归一化</h4>
+                                <p>L2归一化、标准化</p>
+                            </div>
+                        </div>
+                        <div class="topic">
+                            <i class="fas fa-eye"></i>
+                            <div>
+                                <h4>注意力机制</h4>
+                                <p>Self-Attention、Cross-Attention</p>
+                            </div>
+                        </div>
+                        <div class="topic">
+                            <i class="fas fa-compress"></i>
+                            <div>
+                                <h4>降维技术</h4>
+                                <p>PCA、t-SNE、UMAP</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="module-code">
+                        <pre><code class="language-python">import torch.nn.functional as F
+
+# L2归一化
+features_norm = F.normalize(features, p=2, dim=1)
+
+# Self-Attention
+class SelfAttention(nn.Module):
+    def __init__(self, dim):
+        super().__init__()
+        self.query = nn.Linear(dim, dim)
+        self.key = nn.Linear(dim, dim)
+        
+    def forward(self, x):
+        Q = self.query(x)
+        K = self.key(x)
+        attn = F.softmax(Q @ K.T / dim**0.5, dim=-1)
+        return attn @ x</code></pre>
+                    </div>
+                    <a href="docs/feature_processing.md" class="module-link">查看详细文档 →</a>
+                </div>
+            </div>
+
+            <!-- 模块4: 特征聚合 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-number">04</span>
+                    <h3>特征聚合 (Feature Aggregation)</h3>
+                </div>
+                <div class="module-content">
+                    <div class="module-topics">
+                        <div class="topic">
+                            <i class="fas fa-layer-group"></i>
+                            <div>
+                                <h4>多实例学习(MIL)</h4>
+                                <p>Mean/Max Pooling</p>
+                            </div>
+                        </div>
+                        <div class="topic">
+                            <i class="fas fa-bullseye"></i>
+                            <div>
+                                <h4>Attention-based MIL</h4>
+                                <p>Gated Attention</p>
+                            </div>
+                        </div>
+                        <div class="topic">
+                            <i class="fas fa-sitemap"></i>
+                            <div>
+                                <h4>CLAM & TransMIL</h4>
+                                <p>聚类约束、Transformer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="module-code">
+                        <pre><code class="language-python">class AttentionMIL(nn.Module):
+    def __init__(self, dim=512):
+        super().__init__()
+        self.attention = nn.Sequential(
+            nn.Linear(dim, 128),
+            nn.Tanh(),
+            nn.Linear(128, 1)
+        )
+        
+    def forward(self, features):
+        # features: [N, dim]
+        A = self.attention(features)  # [N, 1]
+        A = F.softmax(A, dim=0)
+        bag_feature = (A * features).sum(0)  # [dim]
+        return bag_feature, A</code></pre>
+                    </div>
+                    <a href="docs/feature_aggregation.md" class="module-link">查看详细文档 →</a>
+                </div>
+            </div>
+
+            <!-- 模块5: 最终任务 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-number">05</span>
+                    <h3>最终任务 (Tasks)</h3>
+                </div>
+                <div class="module-content">
+                    <div class="module-topics">
+                        <div class="topic">
+                            <i class="fas fa-tags"></i>
+                            <div>
+                                <h4>组织分类</h4>
+                                <p>癌症类型识别</p>
+                            </div>
+                        </div>
+                        <div class="topic">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>分级与预测</h4>
+                                <p>肿瘤分级、基因突变</p>
+                            </div>
+                        </div>
+                        <div class="topic">
+                            <i class="fas fa-heartbeat"></i>
+                            <div>
+                                <h4>生存分析</h4>
+                                <p>Cox回归、风险预测</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="module-code">
+                        <pre><code class="language-python">class PathologyClassifier(nn.Module):
+    def __init__(self, feature_dim=512, num_classes=4):
+        super().__init__()
+        self.mil = AttentionMIL(feature_dim)
+        self.classifier = nn.Linear(feature_dim, num_classes)
+        
+    def forward(self, features):
+        bag_feature, attention = self.mil(features)
+        logits = self.classifier(bag_feature)
+        return logits, attention
+
+# 训练
+model = PathologyClassifier()
+loss = nn.CrossEntropyLoss()(logits, labels)</code></pre>
+                    </div>
+                    <a href="docs/tasks.md" class="module-link">查看详细文档 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 资源区域 -->
+    <section id="resources" class="resources">
+        <div class="container">
+            <h2>相关资源</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>开源工具</h3>
+                    <ul>
+                        <li><a href="https://openslide.org/" target="_blank">OpenSlide</a></li>
+                        <li><a href="https://github.com/histolab/histolab" target="_blank">HistoLab</a></li>
+                        <li><a href="https://github.com/mahmoodlab/CLAM" target="_blank">CLAM</a></li>
+                    </ul>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-database"></i>
+                    <h3>数据集</h3>
+                    <ul>
+                        <li><a href="https://portal.gdc.cancer.gov/" target="_blank">TCGA</a></li>
+                        <li><a href="https://camelyon17.grand-challenge.org/" target="_blank">CAMELYON</a></li>
+                        <li><a href="https://github.com/basveeling/pcam" target="_blank">PatchCamelyon</a></li>
+                    </ul>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-book"></i>
+                    <h3>论文推荐</h3>
+                    <ul>
+                        <li><a href="https://arxiv.org/abs/1802.04712" target="_blank">Attention-based MIL</a></li>
+                        <li><a href="https://arxiv.org/abs/2004.09666" target="_blank">CLAM</a></li>
+                        <li><a href="https://arxiv.org/abs/2106.00908" target="_blank">TransMIL</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 病理图像深度学习课程. MIT License.</p>
+            <div class="footer-links">
+                <a href="https://github.com/yourusername/pathology-dl-course" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="mailto:your.email@example.com">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
