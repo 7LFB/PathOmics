@@ -1,252 +1,268 @@
-# 🔬 病理图像深度学习分析课程
+# 🔬 病理分析模型框架
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Version](https://img.shields.io/badge/version-1.0.0-green.svg)
+![GitHub stars](https://img.shields.io/github/stars/username/pathology-analysis-framework.svg)
+![GitHub forks](https://img.shields.io/github/forks/username/pathology-analysis-framework.svg)
 
-> 一个全面的病理图像深度学习分析教程，涵盖从基础到高级的五大核心模块
+> 基于深度学习的数字病理分析完整流程，支持从WSI图像预处理到临床应用的端到端解决方案
 
-## 📚 课程概述
+## 🏗️ 核心模块
 
-本课程专注于病理图像的深度学习分析，提供完整的理论知识和实践代码。适合医学影像、计算机视觉和深度学习领域的研究者和从业者。
+| 模块 | 功能描述 | 关键技术 |
+|------|----------|----------|
+| 📊 **数据预处理** | WSI图像质量控制与标准化 | OpenSlide, H&E染色标准化, 切片分割 |
+| 🔍 **特征提取** | CNN与传统特征提取方法 | CTransPath, RetCCL, HIPT, PyRadiomics |
+| 🧠 **特征聚合** | MIL与注意力机制聚合 | ABMIL, CLAM, TransMIL, 图神经网络 |
+| 🎯 **下游任务** | 分类检测与临床应用 | 病变检测, 癌症分型, 生存分析 |
+| 📈 **评价指标** | 全面的性能评估体系 | AUC, mAP, C-index, 可解释性分析 |
 
-### 🎯 学习目标
+## 🛠️ 技术栈
 
-- 掌握病理图像预处理和数据增强技术
-- 理解并实现多种深度学习模型架构
-- 学习图像分割、分类和检测算法
-- 掌握模型训练、评估和优化方法
-- 了解临床应用和部署流程
+### 前端技术
 
-## 🗂️ 课程结构
+- **HTML5** - 语义化标记
+- **CSS3** - 现代样式与动画
+- **JavaScript ES6+** - 交互功能实现
+- **Font Awesome** - 图标库
 
-### Module 1: 病理图像预处理 🖼️
-- 图像读取与格式转换
-- 颜色归一化
-- 组织区域检测
-- 切片提取
-- 数据增强
+### 深度学习框架
 
-### Module 2: 深度学习模型架构 🏗️
-- CNN基础模型
-- ResNet系列
-- Vision Transformer
-- 多尺度融合网络
-- 自监督学习
+- **PyTorch** - 主要深度学习框架
+- **TensorFlow** - 辅助深度学习框架
+- **OpenSlide** - WSI图像处理
+- **OpenCV** - 计算机视觉
 
-### Module 3: 图像分割算法 ✂️
-- U-Net及其变体
-- DeepLab系列
-- Mask R-CNN
-- 实例分割
-- 语义分割
+### 数据分析
 
-### Module 4: 分类与检测 🎯
-- 图像分类
-- 目标检测
-- 多实例学习
-- 弱监督学习
-- 注意力机制
+- **NumPy** - 数值计算
+- **Pandas** - 数据处理
+- **scikit-learn** - 机器学习
+- **PyRadiomics** - 医学图像特征提取
 
-### Module 5: 模型评估与优化 📊
-- 评估指标
-- 交叉验证
-- 超参数调优
-- 模型集成
-- 可解释性分析
+## 📁 项目结构
+
+```
+pathology-analysis-framework/
+├── 📄 index.html                    # 主页面
+├── 📖 README.md                     # 项目说明
+├── 📜 LICENSE                       # 许可证
+├── 📁 assets/                       # 静态资源
+│   ├── 🎨 css/                     # 样式文件
+│   ├── 📜 js/                      # JavaScript文件
+│   └── 🖼️ images/                  # 图片资源
+├── 📁 modules/                      # 模块详情页面
+│   ├── 📊 preprocessing/           # 数据预处理
+│   ├── 🔍 feature-extraction/      # 特征提取
+│   ├── 🧠 feature-aggregation/     # 特征聚合
+│   ├── 🎯 downstream-tasks/        # 下游任务
+│   └── 📈 evaluation/              # 评价指标
+├── 📁 resources/                    # 资源页面
+│   ├── 💻 code/                    # 代码库
+│   ├── 📊 datasets/                # 数据集
+│   ├── 📖 docs/                    # 文档
+│   └── 🎓 tutorials/               # 教程
+└── 📁 examples/                     # 示例代码
+    ├── 🐍 python/                  # Python示例
+    ├── 📓 notebooks/               # Jupyter Notebooks
+    └── 📝 configs/                 # 配置文件
+```
 
 ## 🚀 快速开始
 
-### 环境要求
+### 方法一：在线体验
 
-- Python 3.8+
-- CUDA 11.0+ (GPU训练推荐)
-- 8GB+ RAM
-- 50GB+ 磁盘空间
+直接访问 [在线演示](https://your-username.github.io/pathology-analysis-framework/) 即可体验完整功能
 
-### 安装步骤
+### 方法二：本地部署
 
-1. **克隆仓库**
-\`\`\`bash
-git clone https://github.com/yourusername/pathology-dl-course.git
-cd pathology-dl-course
-\`\`\`
+```bash
+# 1. 克隆项目
+git clone https://github.com/your-username/pathology-analysis-framework.git
 
-2. **创建虚拟环境**
-\`\`\`bash
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# 或
-venv\Scripts\activate  # Windows
-\`\`\`
+# 2. 进入项目目录
+cd pathology-analysis-framework
 
-3. **安装依赖**
-\`\`\`bash
-pip install -r requirements.txt
-\`\`\`
+# 3. 使用本地服务器运行（推荐）
+# 使用Python
+python -m http.server 8000
+# 或使用Node.js
+npx serve .
 
-4. **下载数据集**
-\`\`\`bash
-# 示例：下载Camelyon16数据集
-python scripts/download_data.py --dataset camelyon16
-\`\`\`
+# 4. 访问 http://localhost:8000
+```
 
-### 运行示例
+### 方法三：GitHub Codespaces
 
-\`\`\`bash
-# 运行预处理示例
-python examples/module1_preprocessing.py
-
-# 训练分类模型
-python examples/module4_classification.py --model resnet50 --epochs 50
-
-# 运行分割任务
-python examples/module3_segmentation.py --model unet
-\`\`\`
+1. 点击仓库页面的 "Code" 按钮
+2. 选择 "Codespaces" 标签
+3. 点击 "Create codespace"
 
 ## 📖 使用指南
 
-### 数据准备
+### 🎯 基本导航
 
-将病理图像数据组织为以下结构：
+- **总览模块** - 查看完整工作流程和核心亮点
+- **核心模块** - 点击任意模块卡片跳转到详细页面
+- **拖拽排序** - 拖动模块卡片重新排序，个性化定制
+- **资源链接** - 点击资源项目快速访问相关内容
 
-\`\`\`
-data/
-├── train/
-│   ├── images/
-│   └── masks/
-├── val/
-│   ├── images/
-│   └── masks/
-└── test/
-    ├── images/
-    └── masks/
-\`\`\`
+### 🔧 高级功能
 
-### 训练模型
+- **布局保存** - 自定义的模块顺序会自动保存到本地
+- **配置导出** - 支持导出当前布局配置为JSON文件
+- **响应式设计** - 在任何设备上都有完美的浏览体验
 
-\`\`\`python
-from pathology_dl import Trainer, UNet
+## 📚 学习路径
 
-# 初始化模型
-model = UNet(in_channels=3, num_classes=2)
+### 🔰 初学者路径
 
-# 配置训练器
-trainer = Trainer(
-    model=model,
-    train_loader=train_loader,
-    val_loader=val_loader,
-    optimizer='adam',
-    learning_rate=1e-4,
-    device='cuda'
-)
+1. **了解总览** - 熟悉整体框架和工作流程
+2. **数据预处理** - 学习WSI图像预处理基础
+3. **特征提取** - 掌握基本的特征提取方法
+4. **实践练习** - 使用提供的代码和数据集进行练习
 
-# 开始训练
-trainer.train(epochs=100)
-\`\`\`
+### 🚀 进阶路径
 
-### 模型评估
+1. **深度学习特征** - 学习CNN和Transformer特征提取
+2. **MIL算法** - 掌握多示例学习和注意力机制
+3. **临床应用** - 了解实际的病理分析应用场景
+4. **模型评估** - 学习全面的模型评估方法
 
-\`\`\`python
-from pathology_dl import Evaluator
+### 🎓 专家路径
 
-evaluator = Evaluator(model, test_loader)
-metrics = evaluator.evaluate()
-
-print(f"Accuracy: {metrics['accuracy']:.4f}")
-print(f"F1 Score: {metrics['f1']:.4f}")
-print(f"IoU: {metrics['iou']:.4f}")
-\`\`\`
-
-## 📊 数据集
-
-课程使用以下公开数据集：
-
-| 数据集 | 任务 | 样本数 | 下载链接 |
-|--------|------|--------|----------|
-| Camelyon16 | 分类/检测 | 400 WSI | [链接](https://camelyon16.grand-challenge.org/) |
-| TCGA | 多任务 | 10,000+ | [链接](https://portal.gdc.cancer.gov/) |
-| PatchCamelyon | 分类 | 327,680 | [链接](https://github.com/basveeling/pcam) |
-| MoNuSeg | 分割 | 30 images | [链接](https://monuseg.grand-challenge.org/) |
-
-## 🛠️ 项目结构
-
-\`\`\`
-pathology-dl-course/
-├── modules/              # 课程模块
-│   ├── module1/         # 预处理
-│   ├── module2/         # 模型架构
-│   ├── module3/         # 分割
-│   ├── module4/         # 分类检测
-│   └── module5/         # 评估优化
-├── examples/            # 示例代码
-├── notebooks/           # Jupyter notebooks
-├── data/               # 数据目录
-├── models/             # 预训练模型
-├── utils/              # 工具函数
-├── tests/              # 单元测试
-└── docs/               # 文档
-
-\`\`\`
-
-## 🎓 学习资源
-
-### 推荐论文
-
-1. **U-Net**: Ronneberger et al., "U-Net: Convolutional Networks for Biomedical Image Segmentation"
-2. **ResNet**: He et al., "Deep Residual Learning for Image Recognition"
-3. **ViT**: Dosovitskiy et al., "An Image is Worth 16x16 Words"
-4. **MIL**: Ilse et al., "Attention-based Deep Multiple Instance Learning"
-
-### 在线资源
-
-- [病理图像分析入门](https://example.com)
-- [深度学习在医学影像中的应用](https://example.com)
-- [WSI处理最佳实践](https://example.com)
+1. **最新算法** - 跟进领域最新研究进展
+2. **自定义模型** - 开发自己的病理分析模型
+3. **产业应用** - 将研究成果应用到实际临床场景
+4. **开源贡献** - 为社区贡献代码和资源
 
 ## 🤝 贡献指南
 
-欢迎贡献！请遵循以下步骤：
+我们非常欢迎社区贡献！您可以通过以下方式参与：
 
-1. Fork 本仓库
+### 🐛 报告问题
+
+- 在 [Issues](https://github.com/your-username/pathology-analysis-framework/issues) 页面报告Bug
+- 提供详细的问题描述和复现步骤
+- 附上相关的截图或错误信息
+
+### 💡 功能建议
+
+- 在Issues中提出新功能建议
+- 描述功能的使用场景和预期效果
+- 讨论实现方案的可行性
+
+### 🔧 代码贡献
+
+1. Fork 这个仓库
 2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
 3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启 Pull Request
+5. 创建 Pull Request
 
-## 📝 许可证
+### 📝 文档贡献
 
-本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件
+- 改进现有文档
+- 添加新的教程或示例
+- 翻译文档到其他语言
 
-## 👥 作者
+## 📊 项目统计
 
-- **Your Name** - *Initial work* - [YourGitHub](https://github.com/yourusername)
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=your-username&repo=pathology-analysis-framework&show_icons=true&theme=default)
 
-## 🙏 致谢
+## 🔗 相关资源
 
-- 感谢所有开源数据集提供者
-- 感谢PyTorch和TensorFlow团队
-- 感谢病理图像分析社区
+### 📖 重要论文
 
-## 📧 联系方式
+- [Attention-based Deep Multiple Instance Learning](https://arxiv.org/abs/1802.04712)
+- [Data-efficient and Weakly Supervised Computational Pathology](https://www.nature.com/articles/s41551-020-00682-w)
+- [Clinically Applicable Deep Learning Framework](https://www.nature.com/articles/s41591-019-0508-1)
 
-- Email: your.email@example.com
-- GitHub Issues: [提交问题](https://github.com/yourusername/pathology-dl-course/issues)
-- 讨论区: [GitHub Discussions](https://github.com/yourusername/pathology-dl-course/discussions)
+### 🏛️ 知名数据集
 
-## 📈 更新日志
+- [TCGA](https://portal.gdc.cancer.gov/) - 癌症基因组图谱项目
+- [PANDA](https://www.kaggle.com/c/prostate-cancer-grade-assessment) - 前列腺癌分级评估
+- [Camelyon](https://camelyon17.grand-challenge.org/) - 淋巴结转移检测
 
-### v1.0.0 (2024-01-15)
-- 🎉 初始版本发布
-- ✅ 完成五大核心模块
-- 📚 添加完整文档和示例
+### 🛠️ 开源工具
 
-### v0.9.0 (2023-12-01)
-- 🚧 Beta版本
-- ✨ 添加基础功能
+- [QuPath](https://qupath.github.io/) - 数字病理分析平台
+- [OpenSlide](https://openslide.org/) - WSI读取库
+- [HistomicsTK](https://digitalslidearchive.github.io/HistomicsTK/) - 病理图像分析工具包
+
+## 🏆 致谢
+
+感谢以下开源项目和研究工作：
+
+- [CLAM](https://github.com/mahmoodlab/CLAM) - 临床级别的注意力机制MIL
+- [TransMIL](https://github.com/szc19990412/TransMIL) - 基于Transformer的MIL
+- [Stain Normalization](https://github.com/Peter554/StainTools) - 染色标准化工具
+- [PyRadiomics](https://github.com/AIM-Harvard/pyradiomics) - 医学图像特征提取
+
+## 📄 许可证
+
+本项目基于 [MIT License](LICENSE) 开源协议。
+
+```
+MIT License
+
+Copyright (c) 2024 Pathology Analysis Framework
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## 👥 作者与团队
+
+- **主要开发者**: [@your-username](https://github.com/your-username)
+- **项目维护**: 病理分析研究团队
+- **技术支持**: 开源社区贡献者
+
+## 📞 联系我们
+
+- 📧 **Email**: <contact@pathology-framework.org>
+- 💬 **讨论**: [GitHub Discussions](https://github.com/your-username/pathology-analysis-framework/discussions)
+- 🐛 **Bug报告**: [GitHub Issues](https://github.com/your-username/pathology-analysis-framework/issues)
+- 📱 **社交媒体**: [@PathologyAI](https://twitter.com/PathologyAI)
+
+## ⭐ Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=your-username/pathology-analysis-framework&type=Date)](https://star-history.com/#your-username/pathology-analysis-framework&Date)
+
+## 🔄 更新日志
+
+### v1.0.0 (2024-12-05)
+
+- ✨ 首次发布
+- 🎨 极简冷色调界面设计
+- 🖱️ 支持拖拽排序功能
+- 📱 完整响应式布局
+- 🔗 丰富的资源链接集成
+- 📚 完整的模块化文档
 
 ---
 
-⭐ 如果这个项目对你有帮助，请给个星标！
+<div align="center">
 
-📖 [查看完整文档](https://yourusername.github.io/pathology-dl-course)
+**[🏠 首页](https://your-username.github.io/pathology-analysis-framework/) • [📖 文档](https://your-username.github.io/pathology-analysis-framework/docs) • [🎓 教程](https://your-username.github.io/pathology-analysis-framework/tutorials) • [💻 代码](https://github.com/your-username/pathology-analysis-framework)**
+
+如果这个项目对您有帮助，请给我们一个 ⭐ Star！
+
+Made with ❤️ by [Pathology Analysis Team]
+
+</div>
