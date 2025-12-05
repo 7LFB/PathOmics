@@ -1,389 +1,1217 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>病理图像深度学习分析课程</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>病理分析模型框架 - 极简设计</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: #495057;
+            margin-bottom: 40px;
+            padding: 40px 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #343a40;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #6c757d;
+            font-weight: 400;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .control-btn {
+            background: white;
+            border: 1px solid #dee2e6;
+            color: #495057;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .control-btn:hover {
+            background: #e9ecef;
+            border-color: #ced4da;
+        }
+
+        .modules-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            cursor: move;
+        }
+
+        .module-card:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .module-card.dragging {
+            opacity: 0.7;
+            transform: rotate(1deg);
+            z-index: 1000;
+        }
+
+        .module-card.drag-over {
+            border-color: #6c757d;
+        }
+
+        /* 总览模块特殊样式 */
+        .overview-card {
+            border: 2px solid #495057;
+            cursor: default;
+        }
+
+        .overview-card .module-header {
+            background: #495057;
+        }
+
+        .module-header {
+            background: #6c757d;
+            color: white;
+            padding: 16px 20px;
+            position: relative;
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .module-number {
+            background: rgba(255, 255, 255, 0.2);
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .module-subtitle {
+            opacity: 0.85;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .drag-handle {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: move;
+            font-size: 14px;
+        }
+
+        .module-content {
+            display: flex;
+            min-height: 200px;
+        }
+
+        .left-panel {
+            flex: 1;
+            padding: 24px;
+            background: #f8f9fa;
+            border-right: 1px solid #e9ecef;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .workflow-diagram {
+            width: 100%;
+            max-width: 280px;
+            height: 150px;
+            background: white;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-weight: 500;
+            text-align: center;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .workflow-diagram:hover {
+            background: #f8f9fa;
+            border-color: #495057;
+        }
+
+        .workflow-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+
+        .workflow-text {
+            font-size: 12px;
+            line-height: 1.4;
+            color: #6c757d;
+        }
+
+        .right-panel {
+            flex: 1.2;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .resource-section h4 {
+            color: #495057;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .resource-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid #e9ecef;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .resource-item:hover {
+            background: #e9ecef;
+            transform: translateY(-1px);
+        }
+
+        .resource-item h5 {
+            color: #495057;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .resource-item p {
+            color: #6c757d;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .resource-link {
+            background: #495057;
+            color: white;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .resource-link:hover {
+            background: #6c757d;
+            transform: translateY(-1px);
+        }
+
+        .click-hint {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(0, 0, 0, 0.05);
+            color: #6c757d;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .module-card:hover .click-hint {
+            opacity: 1;
+        }
+
+        .overview-card .click-hint {
+            display: none;
+        }
+
+        .sort-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: 1px solid #ced4da;
+            padding: 8px 12px;
+            border-radius: 4px;
+            color: #6c757d;
+            font-size: 11px;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .sort-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 总览内容样式 - 文本列表形式 */
+        .overview-content {
+            display: flex;
+            min-height: 300px;
+        }
+
+        .overview-left {
+            flex: 1;
+            padding: 24px;
+            background: #f8f9fa;
+            border-right: 1px solid #e9ecef;
+        }
+
+        .overview-section {
+            margin-bottom: 20px;
+        }
+
+        .overview-section h5 {
+            color: #495057;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .overview-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .overview-list li {
+            color: #6c757d;
+            font-size: 12px;
+            padding: 3px 0;
+            padding-left: 16px;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .overview-list li:hover {
+            color: #495057;
+        }
+
+        .overview-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #495057;
+        }
+
+        .process-steps {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 12px;
+            color: #6c757d;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .step-item:hover {
+            color: #495057;
+        }
+
+        .step-number {
+            background: #495057;
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+            margin-right: 12px;
+        }
+
+        .step-arrow {
+            color: #ced4da;
+            margin: 0 16px;
+            font-size: 10px;
+        }
+
+        /* 点击反馈效果 */
+        .clickable {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .clickable:hover {
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 1024px) {
+
+            .module-content,
+            .overview-content {
+                flex-direction: column;
+            }
+
+            .left-panel,
+            .overview-left {
+                border-right: none;
+                border-bottom: 1px solid #e9ecef;
+                min-height: 150px;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .controls {
+                flex-wrap: wrap;
+            }
+
+            .module-title {
+                font-size: 16px;
+            }
+
+            .workflow-diagram {
+                max-width: 200px;
+                height: 120px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <i class="fas fa-microscope"></i>
-                <span>病理DL课程</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home">首页</a></li>
-                <li><a href="#modules">模块</a></li>
-                <li><a href="#resources">资源</a></li>
-                <li><a href="https://github.com/yourusername/pathology-dl-course" target="_blank">
-                    <i class="fab fa-github"></i> GitHub
-                </a></li>
-            </ul>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-microscope"></i> 病理分析模型框架</h1>
+            <p>基于深度学习的数字病理分析完整流程</p>
         </div>
-    </nav>
 
-    <!-- 英雄区域 -->
-    <section id="home" class="hero">
-        <div class="container">
-            <h1>🔬 病理图像深度学习分析</h1>
-            <p class="subtitle">从预处理到任务实现的完整教程</p>
-            <div class="hero-buttons">
-                <a href="#modules" class="btn btn-primary">开始学习</a>
-                <a href="https://github.com/yourusername/pathology-dl-course" class="btn btn-secondary">
-                    <i class="fab fa-github"></i> 查看代码
-                </a>
-            </div>
+        <div class="controls">
+            <button class="control-btn" onclick="resetOrder()">
+                <i class="fas fa-undo"></i> 重置顺序
+            </button>
+            <button class="control-btn" onclick="saveOrder()">
+                <i class="fas fa-save"></i> 保存布局
+            </button>
+            <button class="control-btn" onclick="exportConfig()">
+                <i class="fas fa-download"></i> 导出配置
+            </button>
         </div>
-    </section>
 
-    <!-- 流程图 -->
-    <section class="pipeline">
-        <div class="container">
-            <h2>完整分析流程</h2>
-            <div class="pipeline-flow">
-                <div class="pipeline-step">
-                    <div class="step-icon">1</div>
-                    <h3>预处理</h3>
-                    <p>WSI读取、染色标准化、Patch提取</p>
-                </div>
-                <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step">
-                    <div class="step-icon">2</div>
-                    <h3>特征提取</h3>
-                    <p>CNN/ViT特征提取器</p>
-                </div>
-                <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step">
-                    <div class="step-icon">3</div>
-                    <h3>特征处理</h3>
-                    <p>归一化、注意力、降维</p>
-                </div>
-                <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step">
-                    <div class="step-icon">4</div>
-                    <h3>特征聚合</h3>
-                    <p>MIL、Attention-MIL</p>
-                </div>
-                <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step">
-                    <div class="step-icon">5</div>
-                    <h3>最终任务</h3>
-                    <p>分类、预测、检测</p>
-                </div>
-            </div>
+        <div class="sort-indicator" id="sortIndicator">
+            <i class="fas fa-arrows-alt"></i> 拖拽重新排序
         </div>
-    </section>
 
-    <!-- 模块详情 -->
-    <section id="modules" class="modules">
-        <div class="container">
-            <h2>课程模块</h2>
-            
-            <!-- 模块1: 预处理 -->
-            <div class="module-card">
+        <div class="modules-container" id="modulesContainer">
+            <!-- 总览模块 -->
+            <div class="module-card overview-card" data-module="overview">
                 <div class="module-header">
-                    <span class="module-number">01</span>
-                    <h3>预处理 (Preprocessing)</h3>
+                    <div class="module-title">
+                        <div class="module-number"><i class="fas fa-list"></i></div>
+                        <div>
+                            <div>总览</div>
+                            <div class="module-subtitle">Complete Workflow Overview</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="overview-content">
+                    <div class="overview-left">
+                        <div class="overview-section">
+                            <h5>核心模块</h5>
+                            <ul class="overview-list">
+                                <li onclick="scrollToModule('preprocessing')">数据预处理 - WSI图像质量控制与标准化</li>
+                                <li onclick="scrollToModule('feature-extraction')">特征提取 - CNN与传统特征提取方法</li>
+                                <li onclick="scrollToModule('feature-aggregation')">特征聚合 - MIL与注意力机制聚合</li>
+                                <li onclick="scrollToModule('downstream-tasks')">下游任务 - 分类检测与临床应用</li>
+                                <li onclick="scrollToModule('evaluation')">评价指标 - 全面的性能评估体系</li>
+                            </ul>
+                        </div>
+
+                        <div class="overview-section">
+                            <h5>技术栈</h5>
+                            <ul class="overview-list">
+                                <li onclick="openExternalLink('https://pytorch.org')">深度学习框架: PyTorch, TensorFlow</li>
+                                <li onclick="openExternalLink('https://openslide.org')">图像处理: OpenSlide, OpenCV</li>
+                                <li onclick="openExternalLink('https://scikit-learn.org')">机器学习: scikit-learn,
+                                    PyRadiomics</li>
+                                <li onclick="openExternalLink('https://matplotlib.org')">可视化: Matplotlib, Seaborn</li>
+                            </ul>
+                        </div>
+
+                        <div class="process-steps">
+                            <div class="step-item" onclick="scrollToModule('preprocessing')">
+                                <div class="step-number">1</div>
+                                <span>WSI图像输入</span>
+                                <div class="step-arrow">→</div>
+                            </div>
+                            <div class="step-item" onclick="scrollToModule('preprocessing')">
+                                <div class="step-number">2</div>
+                                <span>预处理与切片</span>
+                                <div class="step-arrow">→</div>
+                            </div>
+                            <div class="step-item" onclick="scrollToModule('feature-extraction')">
+                                <div class="step-number">3</div>
+                                <span>特征提取</span>
+                                <div class="step-arrow">→</div>
+                            </div>
+                            <div class="step-item" onclick="scrollToModule('feature-aggregation')">
+                                <div class="step-number">4</div>
+                                <span>特征聚合</span>
+                                <div class="step-arrow">→</div>
+                            </div>
+                            <div class="step-item" onclick="scrollToModule('downstream-tasks')">
+                                <div class="step-number">5</div>
+                                <span>临床应用</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-panel">
+                        <div class="resource-section">
+                            <h4><i class="fas fa-folder-open"></i> 资源概览</h4>
+                            <div class="resource-grid">
+                                <div class="resource-item clickable" onclick="openResourcePage('code')">
+                                    <h5><i class="fas fa-file-code"></i> 代码库</h5>
+                                    <p>完整的Python实现，包含所有核心算法</p>
+                                </div>
+                                <div class="resource-item clickable" onclick="openResourcePage('datasets')">
+                                    <h5><i class="fas fa-database"></i> 数据集</h5>
+                                    <p>标准病理数据集和评估基准</p>
+                                </div>
+                                <div class="resource-item clickable" onclick="openResourcePage('docs')">
+                                    <h5><i class="fas fa-file-alt"></i> 文档</h5>
+                                    <p>详细的API文档和使用指南</p>
+                                </div>
+                                <div class="resource-item clickable" onclick="openResourcePage('tutorials')">
+                                    <h5><i class="fas fa-graduation-cap"></i> 教程</h5>
+                                    <p>从入门到进阶的完整学习路径</p>
+                                </div>
+                            </div>
+
+                            <div class="resource-links">
+                                <a href="https://github.com/your-repo" target="_blank" class="resource-link"
+                                    onclick="trackLinkClick('github-main')"><i class="fab fa-github"></i> GitHub主仓库</a>
+                                <a href="/docs" class="resource-link" onclick="trackLinkClick('docs-main')"><i
+                                        class="fas fa-book"></i> 完整文档</a>
+                                <a href="/tutorials" class="resource-link"
+                                    onclick="trackLinkClick('video-tutorials')"><i class="fas fa-play"></i> 视频教程</a>
+                                <a href="/community" class="resource-link" onclick="trackLinkClick('community')"><i
+                                        class="fas fa-comments"></i> 讨论社区</a>
+                                <a href="/quickstart" class="resource-link" onclick="trackLinkClick('quickstart')"><i
+                                        class="fas fa-download"></i> 快速开始</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模块1: 数据预处理 -->
+            <div class="module-card" draggable="true" data-module="preprocessing"
+                onclick="openModuleDetail('preprocessing')" id="preprocessing-module">
+                <div class="click-hint">点击查看详情</div>
+                <div class="module-header">
+                    <div class="drag-handle"><i class="fas fa-grip-vertical"></i></div>
+                    <div class="module-title">
+                        <div class="module-number">1</div>
+                        <div>
+                            <div>数据预处理</div>
+                            <div class="module-subtitle">Data Preprocessing Pipeline</div>
+                        </div>
+                    </div>
                 </div>
                 <div class="module-content">
-                    <div class="module-topics">
-                        <div class="topic">
-                            <i class="fas fa-file-image"></i>
-                            <div>
-                                <h4>WSI读取</h4>
-                                <p>使用OpenSlide读取全切片图像</p>
+                    <div class="left-panel" onclick="openModuleDetail('preprocessing')">
+                        <div class="workflow-diagram">
+                            <div class="workflow-icon">
+                                <i class="fas fa-database"></i>
                             </div>
-                        </div>
-                        <div class="topic">
-                            <i class="fas fa-palette"></i>
-                            <div>
-                                <h4>染色标准化</h4>
-                                <p>Macenko、Reinhard等方法</p>
-                            </div>
-                        </div>
-                        <div class="topic">
-                            <i class="fas fa-crop"></i>
-                            <div>
-                                <h4>Patch提取</h4>
-                                <p>滑窗、组织检测、采样策略</p>
+                            <div class="workflow-text">
+                                WSI图像 → 质量检测 →<br>
+                                颜色标准化 → 切片分割
                             </div>
                         </div>
                     </div>
-                    <div class="module-code">
-                        <pre><code class="language-python">import openslide
-from histolab.slide import Slide
-
-# 读取WSI
-slide = openslide.open_slide("sample.svs")
-# 获取缩略图
-thumbnail = slide.get_thumbnail((1000, 1000))
-
-# 提取Patches
-from histolab.tiler import GridTiler
-tiler = GridTiler(tile_size=(224, 224))
-tiler.extract(slide)</code></pre>
+                    <div class="right-panel">
+                        <div class="resource-section">
+                            <h4><i class="fas fa-cogs"></i> 预处理工具</h4>
+                            <div class="resource-grid">
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('preprocessing', 'tutorials')">
+                                    <h5><i class="fas fa-file-powerpoint"></i> 教程资料</h5>
+                                    <p>图像预处理基础、H&E染色标准化</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('preprocessing', 'papers')">
+                                    <h5><i class="fas fa-file-alt"></i> 核心论文</h5>
+                                    <p>Stain Normalization、Macenko方法</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('preprocessing', 'code')">
+                                    <h5><i class="fas fa-code"></i> 代码库</h5>
+                                    <p>preprocessing.py、stainNorm库</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('preprocessing', 'tools')">
+                                    <h5><i class="fas fa-tools"></i> 实用工具</h5>
+                                    <p>QuPath、ASAP、HistomicsTK</p>
+                                </div>
+                            </div>
+                            <div class="resource-links">
+                                <a href="/preprocessing/github" target="_blank" class="resource-link"
+                                    onclick="trackLinkClick('preprocessing-github')"><i class="fab fa-github"></i>
+                                    GitHub</a>
+                                <a href="/preprocessing/papers" class="resource-link"
+                                    onclick="trackLinkClick('preprocessing-papers')"><i class="fas fa-file-pdf"></i>
+                                    论文</a>
+                                <a href="/preprocessing/tutorials" class="resource-link"
+                                    onclick="trackLinkClick('preprocessing-tutorials')"><i class="fas fa-play"></i>
+                                    教程</a>
+                                <a href="/preprocessing/tools" class="resource-link"
+                                    onclick="trackLinkClick('preprocessing-tools')"><i class="fas fa-download"></i>
+                                    工具</a>
+                            </div>
+                        </div>
                     </div>
-                    <a href="docs/preprocessing.md" class="module-link">查看详细文档 →</a>
                 </div>
             </div>
 
             <!-- 模块2: 特征提取 -->
-            <div class="module-card">
+            <div class="module-card" draggable="true" data-module="feature-extraction"
+                onclick="openModuleDetail('feature-extraction')" id="feature-extraction-module">
+                <div class="click-hint">点击查看详情</div>
                 <div class="module-header">
-                    <span class="module-number">02</span>
-                    <h3>特征提取 (Feature Extraction)</h3>
+                    <div class="drag-handle"><i class="fas fa-grip-vertical"></i></div>
+                    <div class="module-title">
+                        <div class="module-number">2</div>
+                        <div>
+                            <div>特征提取</div>
+                            <div class="module-subtitle">Feature Extraction Methods</div>
+                        </div>
+                    </div>
                 </div>
                 <div class="module-content">
-                    <div class="module-topics">
-                        <div class="topic">
-                            <i class="fas fa-brain"></i>
-                            <div>
-                                <h4>CNN特征提取</h4>
-                                <p>ResNet50, EfficientNet</p>
+                    <div class="left-panel" onclick="openModuleDetail('feature-extraction')">
+                        <div class="workflow-diagram">
+                            <div class="workflow-icon">
+                                <i class="fas fa-search"></i>
                             </div>
-                        </div>
-                        <div class="topic">
-                            <i class="fas fa-project-diagram"></i>
-                            <div>
-                                <h4>Vision Transformer</h4>
-                                <p>ViT, Swin Transformer</p>
-                            </div>
-                        </div>
-                        <div class="topic">
-                            <i class="fas fa-hospital"></i>
-                            <div>
-                                <h4>病理专用模型</h4>
-                                <p>CTransPath, UNI, CONCH</p>
+                            <div class="workflow-text">
+                                预处理图像 → CNN特征 →<br>
+                                形态学特征 → 特征融合
                             </div>
                         </div>
                     </div>
-                    <div class="module-code">
-                        <pre><code class="language-python">import torch
-import torchvision.models as models
-
-# 加载预训练ResNet
-model = models.resnet50(pretrained=True)
-model = torch.nn.Sequential(*list(model.children())[:-1])
-
-# 提取特征
-with torch.no_grad():
-    features = model(patches)  # [N, 2048]</code></pre>
+                    <div class="right-panel">
+                        <div class="resource-section">
+                            <h4><i class="fas fa-brain"></i> 特征提取算法</h4>
+                            <div class="resource-grid">
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('feature-extraction', 'models')">
+                                    <h5><i class="fas fa-robot"></i> 预训练模型</h5>
+                                    <p>CTransPath、RetCCL、HIPT模型</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('feature-extraction', 'tutorials')">
+                                    <h5><i class="fas fa-graduation-cap"></i> 学习资料</h5>
+                                    <p>CNN特征、Vision Transformer</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('feature-extraction', 'traditional')">
+                                    <h5><i class="fas fa-chart-line"></i> 传统特征</h5>
+                                    <p>GLCM、LBP、PyRadiomics库</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('feature-extraction', 'morphology')">
+                                    <h5><i class="fas fa-palette"></i> 颜色形态</h5>
+                                    <p>颜色直方图、纹理分析特征</p>
+                                </div>
+                            </div>
+                            <div class="resource-links">
+                                <a href="/feature-extraction/models" class="resource-link"
+                                    onclick="trackLinkClick('feature-models')"><i class="fas fa-download"></i> 模型权重</a>
+                                <a href="/feature-extraction/code" class="resource-link"
+                                    onclick="trackLinkClick('feature-code')"><i class="fas fa-code"></i> 代码</a>
+                                <a href="/feature-extraction/docs" class="resource-link"
+                                    onclick="trackLinkClick('feature-docs')"><i class="fas fa-book"></i> 文档</a>
+                                <a href="/feature-extraction/demo" class="resource-link"
+                                    onclick="trackLinkClick('feature-demo')"><i class="fas fa-flask"></i> Demo</a>
+                            </div>
+                        </div>
                     </div>
-                    <a href="docs/feature_extraction.md" class="module-link">查看详细文档 →</a>
                 </div>
             </div>
 
-            <!-- 模块3: 特征处理 -->
-            <div class="module-card">
+            <!-- 模块3: 特征聚合 -->
+            <div class="module-card" draggable="true" data-module="feature-aggregation"
+                onclick="openModuleDetail('feature-aggregation')" id="feature-aggregation-module">
+                <div class="click-hint">点击查看详情</div>
                 <div class="module-header">
-                    <span class="module-number">03</span>
-                    <h3>特征处理 (Feature Processing)</h3>
+                    <div class="drag-handle"><i class="fas fa-grip-vertical"></i></div>
+                    <div class="module-title">
+                        <div class="module-number">3</div>
+                        <div>
+                            <div>特征聚合</div>
+                            <div class="module-subtitle">Feature Aggregation & MIL</div>
+                        </div>
+                    </div>
                 </div>
                 <div class="module-content">
-                    <div class="module-topics">
-                        <div class="topic">
-                            <i class="fas fa-balance-scale"></i>
-                            <div>
-                                <h4>特征归一化</h4>
-                                <p>L2归一化、标准化</p>
+                    <div class="left-panel" onclick="openModuleDetail('feature-aggregation')">
+                        <div class="workflow-diagram">
+                            <div class="workflow-icon">
+                                <i class="fas fa-project-diagram"></i>
                             </div>
-                        </div>
-                        <div class="topic">
-                            <i class="fas fa-eye"></i>
-                            <div>
-                                <h4>注意力机制</h4>
-                                <p>Self-Attention、Cross-Attention</p>
-                            </div>
-                        </div>
-                        <div class="topic">
-                            <i class="fas fa-compress"></i>
-                            <div>
-                                <h4>降维技术</h4>
-                                <p>PCA、t-SNE、UMAP</p>
+                            <div class="workflow-text">
+                                Patch特征 → 注意力机制 →<br>
+                                MIL聚合 → 全局表示
                             </div>
                         </div>
                     </div>
-                    <div class="module-code">
-                        <pre><code class="language-python">import torch.nn.functional as F
-
-# L2归一化
-features_norm = F.normalize(features, p=2, dim=1)
-
-# Self-Attention
-class SelfAttention(nn.Module):
-    def __init__(self, dim):
-        super().__init__()
-        self.query = nn.Linear(dim, dim)
-        self.key = nn.Linear(dim, dim)
-        
-    def forward(self, x):
-        Q = self.query(x)
-        K = self.key(x)
-        attn = F.softmax(Q @ K.T / dim**0.5, dim=-1)
-        return attn @ x</code></pre>
+                    <div class="right-panel">
+                        <div class="resource-section">
+                            <h4><i class="fas fa-layer-group"></i> MIL算法库</h4>
+                            <div class="resource-grid">
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('feature-aggregation', 'attention')">
+                                    <h5><i class="fas fa-eye"></i> 注意力机制</h5>
+                                    <p>Self-attention、Multi-head</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('feature-aggregation', 'mil')">
+                                    <h5><i class="fas fa-bag-shopping"></i> MIL方法</h5>
+                                    <p>ABMIL、CLAM、TransMIL</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('feature-aggregation', 'graph')">
+                                    <h5><i class="fas fa-network-wired"></i> 图网络</h5>
+                                    <p>Patch-GCN、GraphSAGE</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('feature-aggregation', 'ensemble')">
+                                    <h5><i class="fas fa-puzzle-piece"></i> 集成学习</h5>
+                                    <p>多模态融合、投票机制</p>
+                                </div>
+                            </div>
+                            <div class="resource-links">
+                                <a href="https://github.com/mahmoodlab/CLAM" target="_blank" class="resource-link"
+                                    onclick="trackLinkClick('clam-github')"><i class="fab fa-github"></i> CLAM</a>
+                                <a href="https://github.com/szc19990412/TransMIL" target="_blank" class="resource-link"
+                                    onclick="trackLinkClick('transmil-github')"><i class="fab fa-github"></i>
+                                    TransMIL</a>
+                                <a href="/aggregation/papers" class="resource-link"
+                                    onclick="trackLinkClick('aggregation-papers')"><i class="fas fa-file-alt"></i>
+                                    论文</a>
+                                <a href="/aggregation/benchmark" class="resource-link"
+                                    onclick="trackLinkClick('aggregation-benchmark')"><i class="fas fa-chart-bar"></i>
+                                    对比</a>
+                            </div>
+                        </div>
                     </div>
-                    <a href="docs/feature_processing.md" class="module-link">查看详细文档 →</a>
                 </div>
             </div>
 
-            <!-- 模块4: 特征聚合 -->
-            <div class="module-card">
+            <!-- 模块4: 下游任务 -->
+            <div class="module-card" draggable="true" data-module="downstream-tasks"
+                onclick="openModuleDetail('downstream-tasks')" id="downstream-tasks-module">
+                <div class="click-hint">点击查看详情</div>
                 <div class="module-header">
-                    <span class="module-number">04</span>
-                    <h3>特征聚合 (Feature Aggregation)</h3>
+                    <div class="drag-handle"><i class="fas fa-grip-vertical"></i></div>
+                    <div class="module-title">
+                        <div class="module-number">4</div>
+                        <div>
+                            <div>下游任务</div>
+                            <div class="module-subtitle">Clinical Applications</div>
+                        </div>
+                    </div>
                 </div>
                 <div class="module-content">
-                    <div class="module-topics">
-                        <div class="topic">
-                            <i class="fas fa-layer-group"></i>
-                            <div>
-                                <h4>多实例学习(MIL)</h4>
-                                <p>Mean/Max Pooling</p>
+                    <div class="left-panel" onclick="openModuleDetail('downstream-tasks')">
+                        <div class="workflow-diagram">
+                            <div class="workflow-icon">
+                                <i class="fas fa-bullseye"></i>
                             </div>
-                        </div>
-                        <div class="topic">
-                            <i class="fas fa-bullseye"></i>
-                            <div>
-                                <h4>Attention-based MIL</h4>
-                                <p>Gated Attention</p>
-                            </div>
-                        </div>
-                        <div class="topic">
-                            <i class="fas fa-sitemap"></i>
-                            <div>
-                                <h4>CLAM & TransMIL</h4>
-                                <p>聚类约束、Transformer</p>
+                            <div class="workflow-text">
+                                聚合特征 → 分类/检测 →<br>
+                                生存分析 → 临床预测
                             </div>
                         </div>
                     </div>
-                    <div class="module-code">
-                        <pre><code class="language-python">class AttentionMIL(nn.Module):
-    def __init__(self, dim=512):
-        super().__init__()
-        self.attention = nn.Sequential(
-            nn.Linear(dim, 128),
-            nn.Tanh(),
-            nn.Linear(128, 1)
-        )
-        
-    def forward(self, features):
-        # features: [N, dim]
-        A = self.attention(features)  # [N, 1]
-        A = F.softmax(A, dim=0)
-        bag_feature = (A * features).sum(0)  # [dim]
-        return bag_feature, A</code></pre>
+                    <div class="right-panel">
+                        <div class="resource-section">
+                            <h4><i class="fas fa-stethoscope"></i> 临床应用</h4>
+                            <div class="resource-grid">
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('downstream-tasks', 'detection')">
+                                    <h5><i class="fas fa-crosshairs"></i> 病变检测</h5>
+                                    <p>HoVer-Net、MoNuSeg数据集</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('downstream-tasks', 'classification')">
+                                    <h5><i class="fas fa-tags"></i> 病理分类</h5>
+                                    <p>癌症分型、PANDA数据集</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('downstream-tasks', 'survival')">
+                                    <h5><i class="fas fa-hourglass-half"></i> 生存分析</h5>
+                                    <p>DeepSurv、Cox回归模型</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('downstream-tasks', 'therapy')">
+                                    <h5><i class="fas fa-pills"></i> 治疗响应</h5>
+                                    <p>药物敏感性、精准医疗</p>
+                                </div>
+                            </div>
+                            <div class="resource-links">
+                                <a href="/downstream/datasets" class="resource-link"
+                                    onclick="trackLinkClick('downstream-datasets')"><i class="fas fa-database"></i>
+                                    数据集</a>
+                                <a href="/downstream/code" class="resource-link"
+                                    onclick="trackLinkClick('downstream-code')"><i class="fas fa-code"></i> 代码</a>
+                                <a href="/downstream/benchmark" class="resource-link"
+                                    onclick="trackLinkClick('downstream-benchmark')"><i class="fas fa-chart-line"></i>
+                                    基准</a>
+                                <a href="/downstream/cases" class="resource-link"
+                                    onclick="trackLinkClick('downstream-cases')"><i class="fas fa-hospital"></i> 案例</a>
+                            </div>
+                        </div>
                     </div>
-                    <a href="docs/feature_aggregation.md" class="module-link">查看详细文档 →</a>
                 </div>
             </div>
 
-            <!-- 模块5: 最终任务 -->
-            <div class="module-card">
+            <!-- 模块5: 评价指标 -->
+            <div class="module-card" draggable="true" data-module="evaluation" onclick="openModuleDetail('evaluation')"
+                id="evaluation-module">
+                <div class="click-hint">点击查看详情</div>
                 <div class="module-header">
-                    <span class="module-number">05</span>
-                    <h3>最终任务 (Tasks)</h3>
+                    <div class="drag-handle"><i class="fas fa-grip-vertical"></i></div>
+                    <div class="module-title">
+                        <div class="module-number">5</div>
+                        <div>
+                            <div>评价指标</div>
+                            <div class="module-subtitle">Evaluation Metrics</div>
+                        </div>
+                    </div>
                 </div>
                 <div class="module-content">
-                    <div class="module-topics">
-                        <div class="topic">
-                            <i class="fas fa-tags"></i>
-                            <div>
-                                <h4>组织分类</h4>
-                                <p>癌症类型识别</p>
+                    <div class="left-panel" onclick="openModuleDetail('evaluation')">
+                        <div class="workflow-diagram">
+                            <div class="workflow-icon">
+                                <i class="fas fa-chart-line"></i>
                             </div>
-                        </div>
-                        <div class="topic">
-                            <i class="fas fa-chart-line"></i>
-                            <div>
-                                <h4>分级与预测</h4>
-                                <p>肿瘤分级、基因突变</p>
-                            </div>
-                        </div>
-                        <div class="topic">
-                            <i class="fas fa-heartbeat"></i>
-                            <div>
-                                <h4>生存分析</h4>
-                                <p>Cox回归、风险预测</p>
+                            <div class="workflow-text">
+                                模型输出 → 评价计算 →<br>
+                                可视化分析 → 性能报告
                             </div>
                         </div>
                     </div>
-                    <div class="module-code">
-                        <pre><code class="language-python">class PathologyClassifier(nn.Module):
-    def __init__(self, feature_dim=512, num_classes=4):
-        super().__init__()
-        self.mil = AttentionMIL(feature_dim)
-        self.classifier = nn.Linear(feature_dim, num_classes)
-        
-    def forward(self, features):
-        bag_feature, attention = self.mil(features)
-        logits = self.classifier(bag_feature)
-        return logits, attention
-
-# 训练
-model = PathologyClassifier()
-loss = nn.CrossEntropyLoss()(logits, labels)</code></pre>
+                    <div class="right-panel">
+                        <div class="resource-section">
+                            <h4><i class="fas fa-calculator"></i> 评估工具包</h4>
+                            <div class="resource-grid">
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('evaluation', 'classification')">
+                                    <h5><i class="fas fa-chart-pie"></i> 分类指标</h5>
+                                    <p>AUC、F1-score、sklearn.metrics</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('evaluation', 'detection')">
+                                    <h5><i class="fas fa-crosshairs"></i> 检测指标</h5>
+                                    <p>mAP、IoU、COCO评估</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('evaluation', 'survival')">
+                                    <h5><i class="fas fa-clock"></i> 生存指标</h5>
+                                    <p>C-index、lifelines包</p>
+                                </div>
+                                <div class="resource-item clickable"
+                                    onclick="openResourceDetail('evaluation', 'interpretability')">
+                                    <h5><i class="fas fa-lightbulb"></i> 可解释性</h5>
+                                    <p>SHAP、LIME、GradCAM</p>
+                                </div>
+                            </div>
+                            <div class="resource-links">
+                                <a href="/evaluation/scripts" class="resource-link"
+                                    onclick="trackLinkClick('evaluation-scripts')"><i class="fas fa-code"></i> 脚本</a>
+                                <a href="/evaluation/visualization" class="resource-link"
+                                    onclick="trackLinkClick('evaluation-viz')"><i class="fas fa-chart-bar"></i> 可视化</a>
+                                <a href="/evaluation/templates" class="resource-link"
+                                    onclick="trackLinkClick('evaluation-templates')"><i class="fas fa-file-excel"></i>
+                                    模板</a>
+                                <a href="/evaluation/demo" class="resource-link"
+                                    onclick="trackLinkClick('evaluation-demo')"><i class="fas fa-eye"></i> Demo</a>
+                            </div>
+                        </div>
                     </div>
-                    <a href="docs/tasks.md" class="module-link">查看详细文档 →</a>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- 资源区域 -->
-    <section id="resources" class="resources">
-        <div class="container">
-            <h2>相关资源</h2>
-            <div class="resource-grid">
-                <div class="resource-card">
-                    <i class="fas fa-tools"></i>
-                    <h3>开源工具</h3>
-                    <ul>
-                        <li><a href="https://openslide.org/" target="_blank">OpenSlide</a></li>
-                        <li><a href="https://github.com/histolab/histolab" target="_blank">HistoLab</a></li>
-                        <li><a href="https://github.com/mahmoodlab/CLAM" target="_blank">CLAM</a></li>
-                    </ul>
-                </div>
-                <div class="resource-card">
-                    <i class="fas fa-database"></i>
-                    <h3>数据集</h3>
-                    <ul>
-                        <li><a href="https://portal.gdc.cancer.gov/" target="_blank">TCGA</a></li>
-                        <li><a href="https://camelyon17.grand-challenge.org/" target="_blank">CAMELYON</a></li>
-                        <li><a href="https://github.com/basveeling/pcam" target="_blank">PatchCamelyon</a></li>
-                    </ul>
-                </div>
-                <div class="resource-card">
-                    <i class="fas fa-book"></i>
-                    <h3>论文推荐</h3>
-                    <ul>
-                        <li><a href="https://arxiv.org/abs/1802.04712" target="_blank">Attention-based MIL</a></li>
-                        <li><a href="https://arxiv.org/abs/2004.09666" target="_blank">CLAM</a></li>
-                        <li><a href="https://arxiv.org/abs/2106.00908" target="_blank">TransMIL</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+    <script>
+        // 页面跳转配置 - 您可以在这里配置实际的URL
+        const PAGE_URLS = {
+            // 主模块页面
+            'overview': '/overview',
+            'preprocessing': '/modules/preprocessing',
+            'feature-extraction': '/modules/feature-extraction',
+            'feature-aggregation': '/modules/feature-aggregation',
+            'downstream-tasks': '/modules/downstream-tasks',
+            'evaluation': '/modules/evaluation',
 
-    <!-- 页脚 -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 病理图像深度学习课程. MIT License.</p>
-            <div class="footer-links">
-                <a href="https://github.com/yourusername/pathology-dl-course" target="_blank">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="mailto:your.email@example.com">
-                    <i class="fas fa-envelope"></i>
-                </a>
-            </div>
-        </div>
-    </footer>
+            // 资源页面
+            'code': '/resources/code',
+            'datasets': '/resources/datasets',
+            'docs': '/resources/documentation',
+            'tutorials': '/resources/tutorials'
+        };
 
-    <script src="js/main.js"></script>
+        // 主模块详情页面跳转
+        function openModuleDetail(moduleId) {
+            // 阻止拖拽时的点击事件
+            if (event && event.target.closest('.drag-handle')) {
+                return;
+            }
+
+            const url = PAGE_URLS[moduleId] || `/modules/${moduleId}`;
+            showNotification(`正在跳转到 ${moduleId} 详情页...`);
+
+            // 模拟加载延迟，实际使用时可以直接跳转
+            setTimeout(() => {
+                window.location.href = url;
+            }, 800);
+        }
+
+        // 资源详情页面跳转
+        function openResourceDetail(moduleId, resourceType) {
+            const url = `/modules/${moduleId}/${resourceType}`;
+            showNotification(`跳转到${moduleId}的${resourceType}资源...`);
+
+            setTimeout(() => {
+                window.location.href = url;
+            }, 500);
+        }
+
+        // 资源页面跳转
+        function openResourcePage(resourceType) {
+            const url = PAGE_URLS[resourceType] || `/resources/${resourceType}`;
+            showNotification(`跳转到${resourceType}资源页面...`);
+
+            setTimeout(() => {
+                window.location.href = url;
+            }, 500);
+        }
+
+        // 外部链接跳转
+        function openExternalLink(url) {
+            window.open(url, '_blank');
+            trackLinkClick('external-link', url);
+        }
+
+        // 滚动到指定模块
+        function scrollToModule(moduleId) {
+            const targetModule = document.getElementById(`${moduleId}-module`);
+            if (targetModule) {
+                targetModule.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+
+                // 高亮显示
+                targetModule.style.border = '2px solid #495057';
+                setTimeout(() => {
+                    targetModule.style.border = '1px solid #e9ecef';
+                }, 2000);
+
+                showNotification(`已定位到 ${moduleId} 模块`);
+            }
+        }
+
+        // 链接点击追踪（用于分析）
+        function trackLinkClick(linkId, url = '') {
+            console.log(`Link clicked: ${linkId}${url ? ` - ${url}` : ''}`);
+            // 这里可以添加实际的统计代码，比如Google Analytics
+            // gtag('event', 'click', { event_category: 'link', event_label: linkId });
+        }
+
+        // 拖拽功能实现（排除总览模块）
+        let draggedElement = null;
+        let modules = document.querySelectorAll('.module-card:not(.overview-card)');
+        const container = document.getElementById('modulesContainer');
+        const sortIndicator = document.getElementById('sortIndicator');
+
+        modules.forEach(module => {
+            module.addEventListener('dragstart', handleDragStart);
+            module.addEventListener('dragend', handleDragEnd);
+            module.addEventListener('dragover', handleDragOver);
+            module.addEventListener('drop', handleDrop);
+            module.addEventListener('dragenter', handleDragEnter);
+            module.addEventListener('dragleave', handleDragLeave);
+        });
+
+        function handleDragStart(e) {
+            draggedElement = this;
+            this.classList.add('dragging');
+            sortIndicator.classList.add('show');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/html', this.outerHTML);
+            e.stopPropagation();
+        }
+
+        function handleDragEnd(e) {
+            this.classList.remove('dragging');
+            sortIndicator.classList.remove('show');
+
+            modules.forEach(module => {
+                module.classList.remove('drag-over');
+            });
+        }
+
+        function handleDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            e.dataTransfer.dropEffect = 'move';
+            return false;
+        }
+
+        function handleDragEnter(e) {
+            if (this !== draggedElement && !this.classList.contains('overview-card')) {
+                this.classList.add('drag-over');
+            }
+        }
+
+        function handleDragLeave(e) {
+            this.classList.remove('drag-over');
+        }
+
+        function handleDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+
+            if (this !== draggedElement && !this.classList.contains('overview-card')) {
+                const draggedIndex = Array.from(container.children).indexOf(draggedElement);
+                const targetIndex = Array.from(container.children).indexOf(this);
+
+                if (draggedIndex < targetIndex) {
+                    container.insertBefore(draggedElement, this.nextSibling);
+                } else {
+                    container.insertBefore(draggedElement, this);
+                }
+
+                updateModuleNumbers();
+            }
+
+            this.classList.remove('drag-over');
+            return false;
+        }
+
+        function updateModuleNumbers() {
+            const updatedModules = container.querySelectorAll('.module-card:not(.overview-card)');
+            updatedModules.forEach((module, index) => {
+                const numberElement = module.querySelector('.module-number');
+                numberElement.textContent = index + 1;
+            });
+
+            showNotification('模块顺序已更新');
+        }
+
+        function resetOrder() {
+            const originalOrder = ['overview', 'preprocessing', 'feature-extraction', 'feature-aggregation', 'downstream-tasks', 'evaluation'];
+            const currentModules = Array.from(container.children);
+
+            originalOrder.forEach((moduleId, index) => {
+                const module = currentModules.find(m => m.dataset.module === moduleId);
+                if (module) {
+                    container.appendChild(module);
+                }
+            });
+
+            updateModuleNumbers();
+            showNotification('顺序已重置为默认');
+        }
+
+        function saveOrder() {
+            const currentOrder = Array.from(container.children).map(module => module.dataset.module);
+            localStorage.setItem('pathologyModuleOrder', JSON.stringify(currentOrder));
+            showNotification('布局已保存到本地');
+        }
+
+        function exportConfig() {
+            const currentOrder = Array.from(container.children).map(module => module.dataset.module);
+            const config = {
+                version: '1.0',
+                timestamp: new Date().toISOString(),
+                moduleOrder: currentOrder,
+                pageUrls: PAGE_URLS
+            };
+
+            const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'pathology-layout-config.json';
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showNotification('配置文件已导出');
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #495057;
+                color: white;
+                padding: 8px 16px;
+                border-radius: 4px;
+                z-index: 1002;
+                font-size: 12px;
+                font-weight: 500;
+                opacity: 0;
+                transition: all 0.3s ease;
+            `;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '1';
+            }, 10);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 2000);
+        }
+
+        window.addEventListener('load', () => {
+            const savedOrder = localStorage.getItem('pathologyModuleOrder');
+            if (savedOrder) {
+                const orderArray = JSON.parse(savedOrder);
+                const currentModules = Array.from(container.children);
+
+                orderArray.forEach(moduleId => {
+                    const module = currentModules.find(m => m.dataset.module === moduleId);
+                    if (module) {
+                        container.appendChild(module);
+                    }
+                });
+
+                updateModuleNumbers();
+            }
+        });
+
+        // 阻止资源链接冒泡
+        document.querySelectorAll('.resource-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
 </body>
+
 </html>
