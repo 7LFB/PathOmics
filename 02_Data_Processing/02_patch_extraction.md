@@ -1,0 +1,3 @@
+# Patch Extraction
+
+Placeholder content.

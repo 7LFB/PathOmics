@@ -1,0 +1,3 @@
+# Color Normalization
+
+Placeholder content.
