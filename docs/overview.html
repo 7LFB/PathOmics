@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>病理图像AI分析流程 - 交互式导航</title>
+    <title>病理图像AI分析流程</title>
     <style>
         * {
             margin: 0;
@@ -42,12 +42,10 @@
             background: linear-gradient(135deg, #667eea, #764ba2);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
         .navbar-links {
             display: flex;
-            align-items: center;
             gap: 15px;
         }
 
@@ -56,12 +54,10 @@
             color: #667eea;
             text-decoration: none;
             font-weight: 500;
-            transition: all 0.3s;
             background: none;
             border: none;
             cursor: pointer;
             font-size: 1em;
-            font-family: inherit;
         }
 
         .edit-mode-btn {
@@ -69,7 +65,6 @@
             color: white !important;
             padding: 8px 16px;
             border-radius: 6px;
-            transition: all 0.3s;
         }
 
         .edit-mode-btn.active {
@@ -89,7 +84,6 @@
             padding: 60px 30px;
             border-radius: 20px;
             margin-bottom: 30px;
-            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
         }
 
         .hero h1 {
@@ -105,12 +99,7 @@
             margin-bottom: 25px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
             border: 1px solid #e2e8f0;
-            transition: all 0.3s;
             position: relative;
-        }
-
-        .flow-section.dragging {
-            opacity: 0.5;
         }
 
         .section-header {
@@ -189,7 +178,6 @@
             background: rgba(239, 68, 68, 0.8);
         }
 
-        /* 流程步骤 */
         .flow-steps {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -205,6 +193,9 @@
             transition: all 0.3s;
             cursor: pointer;
             position: relative;
+            text-decoration: none;
+            color: inherit;
+            display: block;
         }
 
         .flow-step:hover {
@@ -244,7 +235,6 @@
             line-height: 1.4;
         }
 
-        /* 工具卡片 */
         .tools-grid {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
@@ -260,6 +250,9 @@
             transition: all 0.3s;
             cursor: pointer;
             position: relative;
+            text-decoration: none;
+            color: inherit;
+            display: block;
         }
 
         .tool-card:hover {
@@ -294,7 +287,6 @@
             margin-top: 8px;
         }
 
-        /* 应用场景 */
         .tasks-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -310,6 +302,8 @@
             cursor: pointer;
             transition: all 0.3s;
             position: relative;
+            text-decoration: none;
+            display: block;
         }
 
         .task-card:hover {
@@ -334,7 +328,6 @@
             line-height: 1.5;
         }
 
-        /* 项目卡片 */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -400,7 +393,6 @@
             font-size: 0.9em;
         }
 
-        /* 资源卡片 */
         .resources-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -416,6 +408,9 @@
             transition: all 0.3s;
             cursor: pointer;
             position: relative;
+            text-decoration: none;
+            color: inherit;
+            display: block;
         }
 
         .resource-card:hover {
@@ -441,120 +436,6 @@
             color: #718096;
         }
 
-        /* 模态框 */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: white;
-            border-radius: 16px;
-            padding: 30px;
-            max-width: 500px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
-        }
-
-        .modal-close {
-            background: none;
-            border: none;
-            font-size: 1.5em;
-            cursor: pointer;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-
-        .form-input,
-        .form-textarea {
-            width: 100%;
-            padding: 10px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 1em;
-        }
-
-        .form-textarea {
-            min-height: 80px;
-        }
-
-        .emoji-picker {
-            display: grid;
-            grid-template-columns: repeat(8, 1fr);
-            gap: 8px;
-            margin-top: 10px;
-            max-height: 200px;
-            overflow-y: auto;
-            padding: 10px;
-            background: #f7fafc;
-            border-radius: 8px;
-        }
-
-        .emoji-option {
-            font-size: 2em;
-            cursor: pointer;
-            text-align: center;
-            padding: 5px;
-            border-radius: 6px;
-        }
-
-        .emoji-option:hover {
-            background: #e2e8f0;
-        }
-
-        .modal-actions {
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-            margin-top: 20px;
-        }
-
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1em;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-        }
-
-        .btn-secondary {
-            background: #e2e8f0;
-            color: #2d3748;
-        }
-
-        /* 响应式 */
         @media (max-width: 1200px) {
             .flow-steps {
                 grid-template-columns: repeat(3, 1fr);
@@ -607,310 +488,270 @@
         </div>
 
         <!-- 核心流程 -->
-        <div class="flow-section" data-section="flow">
+        <div class="flow-section">
             <div class="section-header">
-                <h2 class="section-title">
-                    <span class="drag-handle">⋮⋮</span>
-                    📍 核心流程
-                </h2>
-                <div class="section-toolbar">
-                    <button class="toolbar-btn" onclick="addCard('flow')">➕ 添加</button>
-                </div>
+                <h2 class="section-title"><span class="drag-handle">⋮⋮</span>📍 核心流程</h2>
+                <div class="section-toolbar"><button class="toolbar-btn">➕ 添加</button></div>
             </div>
             <div class="flow-steps">
-                <div class="flow-step">
+                <a href="docs/01_introduction.md" class="flow-step">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'flow')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="step-number">1</div>
                     <div class="step-icon">📥</div>
                     <div class="step-title">数据输入</div>
                     <div class="step-desc">WSI全切片图像<br>H&E染色<br>临床数据</div>
-                </div>
-
-                <div class="flow-step">
+                </a>
+                <a href="docs/02_data_processing.md" class="flow-step">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'flow')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="step-number">2</div>
                     <div class="step-icon">🔧</div>
                     <div class="step-title">预处理</div>
                     <div class="step-desc">Patch提取<br>颜色归一化<br>质量控制</div>
-                </div>
-
-                <div class="flow-step">
+                </a>
+                <a href="docs/03_deep_learning.md" class="flow-step">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'flow')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="step-number">3</div>
                     <div class="step-icon">🧠</div>
                     <div class="step-title">特征提取</div>
                     <div class="step-desc">CNN/Transformer<br>自监督学习<br>多实例学习</div>
-                </div>
-
-                <div class="flow-step">
+                </a>
+                <a href="docs/04_pathomics.md" class="flow-step">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'flow')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="step-number">4</div>
                     <div class="step-icon">📊</div>
                     <div class="step-title">病理组学</div>
                     <div class="step-desc">特征工程<br>降维分析<br>标志物发现</div>
-                </div>
-
-                <div class="flow-step">
+                </a>
+                <a href="docs/05_downstream_tasks.md" class="flow-step">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'flow')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="step-number">5</div>
                     <div class="step-icon">🎯</div>
                     <div class="step-title">下游任务</div>
                     <div class="step-desc">疾病诊断<br>预后预测<br>治疗决策</div>
-                </div>
+                </a>
             </div>
         </div>
 
         <!-- 推荐工具 -->
-        <div class="flow-section" data-section="tools">
+        <div class="flow-section">
             <div class="section-header">
-                <h2 class="section-title">
-                    <span class="drag-handle">⋮⋮</span>
-                    🛠️ 推荐工具
-                </h2>
-                <div class="section-toolbar">
-                    <button class="toolbar-btn" onclick="addCard('tools')">➕ 添加工具</button>
-                </div>
+                <h2 class="section-title"><span class="drag-handle">⋮⋮</span>🛠️ 推荐工具</h2>
+                <div class="section-toolbar"><button class="toolbar-btn">➕ 添加工具</button></div>
             </div>
             <div class="tools-grid">
-                <div class="tool-card">
+                <a href="https://www.zotero.org/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">📚</div>
                     <div class="tool-name">Zotero</div>
                     <div class="tool-desc">文献管理与引用</div>
                     <span class="tool-tag">文献管理</span>
-                </div>
-
-                <div class="tool-card">
+                </a>
+                <a href="https://code.visualstudio.com/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">💻</div>
                     <div class="tool-name">VS Code</div>
                     <div class="tool-desc">代码编辑与调试</div>
                     <span class="tool-tag">开发工具</span>
-                </div>
-
-                <div class="tool-card">
+                </a>
+                <a href="https://www.jianguoyun.com/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">☁️</div>
                     <div class="tool-name">坚果云</div>
                     <div class="tool-desc">文件同步与备份</div>
                     <span class="tool-tag">云存储</span>
-                </div>
-
-                <div class="tool-card">
+                </a>
+                <a href="https://www.notion.so/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">📝</div>
                     <div class="tool-name">Notion</div>
                     <div class="tool-desc">知识管理与协作</div>
                     <span class="tool-tag">笔记工具</span>
-                </div>
-
-                <div class="tool-card">
+                </a>
+                <a href="https://huggingface.co/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">🤗</div>
                     <div class="tool-name">HuggingFace</div>
                     <div class="tool-desc">模型库与数据集</div>
                     <span class="tool-tag">AI平台</span>
-                </div>
-
-                <div class="tool-card">
+                </a>
+                <a href="https://gemini.google.com/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">✨</div>
                     <div class="tool-name">Gemini</div>
                     <div class="tool-desc">AI编程助手</div>
                     <span class="tool-tag">AI助手</span>
-                </div>
-
-                <div class="tool-card">
+                </a>
+                <a href="https://github.com/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">🐙</div>
                     <div class="tool-name">GitHub</div>
                     <div class="tool-desc">代码托管与协作</div>
                     <span class="tool-tag">版本控制</span>
-                </div>
-
-                <div class="tool-card">
+                </a>
+                <a href="https://colab.research.google.com/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">🔬</div>
                     <div class="tool-name">Colab</div>
                     <div class="tool-desc">免费GPU计算</div>
                     <span class="tool-tag">云计算</span>
-                </div>
-
-                <div class="tool-card">
+                </a>
+                <a href="https://www.kaggle.com/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">🏆</div>
                     <div class="tool-name">Kaggle</div>
                     <div class="tool-desc">竞赛与数据集</div>
                     <span class="tool-tag">数据平台</span>
-                </div>
-
-                <div class="tool-card">
+                </a>
+                <a href="https://wandb.ai/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">📈</div>
                     <div class="tool-name">W&B</div>
                     <div class="tool-desc">实验跟踪管理</div>
                     <span class="tool-tag">MLOps</span>
-                </div>
-
-                <div class="tool-card">
+                </a>
+                <a href="https://www.docker.com/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">🐳</div>
                     <div class="tool-name">Docker</div>
                     <div class="tool-desc">容器化部署</div>
                     <span class="tool-tag">DevOps</span>
-                </div>
-
-                <div class="tool-card">
+                </a>
+                <a href="https://pytorch.org/" target="_blank" class="tool-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="tool-logo">🔥</div>
                     <div class="tool-name">PyTorch</div>
                     <div class="tool-desc">深度学习框架</div>
                     <span class="tool-tag">框架</span>
-                </div>
+                </a>
             </div>
         </div>
 
         <!-- 应用场景 -->
-        <div class="flow-section" data-section="tasks">
+        <div class="flow-section">
             <div class="section-header">
-                <h2 class="section-title">
-                    <span class="drag-handle">⋮⋮</span>
-                    🎯 主要应用场景
-                </h2>
-                <div class="section-toolbar">
-                    <button class="toolbar-btn" onclick="addCard('tasks')">➕ 添加场景</button>
-                </div>
+                <h2 class="section-title"><span class="drag-handle">⋮⋮</span>🎯 主要应用场景</h2>
+                <div class="section-toolbar"><button class="toolbar-btn">➕ 添加场景</button></div>
             </div>
             <div class="tasks-grid">
-                <div class="task-card">
+                <a href="docs/05_downstream_tasks.md#detection" class="task-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tasks')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="task-icon">🔍</div>
                     <div class="task-title">病理检测</div>
                     <div class="task-desc">肿瘤检测、组织分割<br>细胞识别、病变定位</div>
-                </div>
-
-                <div class="task-card">
+                </a>
+                <a href="docs/04_pathomics.md" class="task-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tasks')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="task-icon">📊</div>
                     <div class="task-title">病理组学</div>
                     <div class="task-desc">特征提取、表型分析<br>生物标志物发现</div>
-                </div>
-
-                <div class="task-card">
+                </a>
+                <a href="docs/05_downstream_tasks.md#survival" class="task-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tasks')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="task-icon">⏱️</div>
                     <div class="task-title">预后预测</div>
                     <div class="task-desc">生存分析、复发预测<br>风险分层评估</div>
-                </div>
-
-                <div class="task-card">
+                </a>
+                <a href="docs/05_downstream_tasks.md#mutation" class="task-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tasks')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="task-icon">🧬</div>
                     <div class="task-title">基因预测</div>
                     <div class="task-desc">突变状态预测<br>分子分型推断</div>
-                </div>
-
-                <div class="task-card">
+                </a>
+                <a href="docs/05_downstream_tasks.md#grading" class="task-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tasks')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="task-icon">🏥</div>
                     <div class="task-title">辅助诊断</div>
                     <div class="task-desc">疾病分级、亚型分类<br>质量控制评估</div>
-                </div>
-
-                <div class="task-card">
+                </a>
+                <a href="docs/05_downstream_tasks.md#treatment" class="task-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'tasks')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="task-icon">💊</div>
                     <div class="task-title">治疗响应</div>
                     <div class="task-desc">疗效预测、药物选择<br>个性化治疗方案</div>
-                </div>
+                </a>
             </div>
         </div>
 
         <!-- 实战项目 -->
-        <div class="flow-section" data-section="projects">
+        <div class="flow-section">
             <div class="section-header">
-                <h2 class="section-title">
-                    <span class="drag-handle">⋮⋮</span>
-                    💼 实战项目
-                </h2>
-                <div class="section-toolbar">
-                    <button class="toolbar-btn" onclick="addCard('projects')">➕ 添加项目</button>
-                </div>
+                <h2 class="section-title"><span class="drag-handle">⋮⋮</span>💼 实战项目</h2>
+                <div class="section-toolbar"><button class="toolbar-btn">➕ 添加项目</button></div>
             </div>
             <div class="projects-grid">
                 <div class="project-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'projects')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit">✏️</button>
+                        <button class="card-btn delete">🗑️</button>
                     </div>
                     <div class="project-header">
                         <div class="project-title">项目1: 肺癌亚型分类</div>
@@ -918,13 +759,12 @@
                     </div>
                     <div class="project-desc">区分肺腺癌(LUAD)和肺鳞癌(LUSC)</div>
                     <div class="project-tech"><strong>技术栈:</strong> ResNet50 + MIL</div>
-                    <a href="#" class="project-link">查看详情 →</a>
+                    <a href="docs/06_projects.md#project1" class="project-link">查看详情 →</a>
                 </div>
-
                 <div class="project-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'projects')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit">✏️</button>
+                        <button class="card-btn delete">🗑️</button>
                     </div>
                     <div class="project-header">
                         <div class="project-title">项目2: 生存预测模型</div>
@@ -932,13 +772,12 @@
                     </div>
                     <div class="project-desc">基于病理图像预测患者预后</div>
                     <div class="project-tech"><strong>技术栈:</strong> CLAM + Cox回归</div>
-                    <a href="#" class="project-link">查看详情 →</a>
+                    <a href="docs/06_projects.md#project2" class="project-link">查看详情 →</a>
                 </div>
-
                 <div class="project-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'projects')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit">✏️</button>
+                        <button class="card-btn delete">🗑️</button>
                     </div>
                     <div class="project-header">
                         <div class="project-title">项目3: 多模态整合</div>
@@ -946,112 +785,135 @@
                     </div>
                     <div class="project-desc">融合病理、基因组、临床数据</div>
                     <div class="project-tech"><strong>技术栈:</strong> 多模态Transformer</div>
-                    <a href="#" class="project-link">查看详情 →</a>
+                    <a href="docs/06_projects.md#project3" class="project-link">查看详情 →</a>
                 </div>
             </div>
         </div>
 
         <!-- 学习资源 -->
-        <div class="flow-section" data-section="resources">
+        <div class="flow-section">
             <div class="section-header">
-                <h2 class="section-title">
-                    <span class="drag-handle">⋮⋮</span>
-                    📚 学习资源
-                </h2>
-                <div class="section-toolbar">
-                    <button class="toolbar-btn" onclick="addCard('resources')">➕ 添加资源</button>
-                </div>
+                <h2 class="section-title"><span class="drag-handle">⋮⋮</span>📚 学习资源</h2>
+                <div class="section-toolbar"><button class="toolbar-btn">➕ 添加资源</button></div>
             </div>
             <div class="resources-grid">
-                <div class="resource-card">
+                <a href="https://portal.gdc.cancer.gov/" target="_blank" class="resource-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'resources')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="resource-icon">📊</div>
-                    <div class="resource-title">公开数据集</div>
-                    <div class="resource-desc">TCGA、Camelyon、PANDA等</div>
-                </div>
-
-                <div class="resource-card">
+                    <div class="resource-title">TCGA数据集</div>
+                    <div class="resource-desc">癌症基因组图谱计划</div>
+                </a>
+                <a href="https://camelyon17.grand-challenge.org/" target="_blank" class="resource-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'resources')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
+                    </div>
+                    <div class="resource-icon">🏥</div>
+                    <div class="resource-title">Camelyon</div>
+                    <div class="resource-desc">淋巴结转移检测挑战</div>
+                </a>
+                <a href="https://www.kaggle.com/c/prostate-cancer-grade-assessment" target="_blank"
+                    class="resource-card">
+                    <div class="card-actions">
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
+                    </div>
+                    <div class="resource-icon">🎯</div>
+                    <div class="resource-title">PANDA</div>
+                    <div class="resource-desc">前列腺癌分级评估</div>
+                </a>
+                <a href="docs/07_datasets.md" class="resource-card">
+                    <div class="card-actions">
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
+                    </div>
+                    <div class="resource-icon">📚</div>
+                    <div class="resource-title">更多数据集</div>
+                    <div class="resource-desc">完整数据集列表</div>
+                </a>
+                <a href="https://huggingface.co/MahmoodLab/UNI" target="_blank" class="resource-card">
+                    <div class="card-actions">
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="resource-icon">🤖</div>
-                    <div class="resource-title">预训练模型</div>
-                    <div class="resource-desc">UNI、Virchow、CONCH等</div>
-                </div>
-
-                <div class="resource-card">
+                    <div class="resource-title">UNI模型</div>
+                    <div class="resource-desc">通用病理图像模型</div>
+                </a>
+                <a href="https://huggingface.co/paige-ai/Virchow" target="_blank" class="resource-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'resources')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
+                    </div>
+                    <div class="resource-icon">🔬</div>
+                    <div class="resource-title">Virchow</div>
+                    <div class="resource-desc">大规模病理基础模型</div>
+                </a>
+                <a href="https://github.com/mahmoodlab/CONCH" target="_blank" class="resource-card">
+                    <div class="card-actions">
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
+                    </div>
+                    <div class="resource-icon">🧬</div>
+                    <div class="resource-title">CONCH</div>
+                    <div class="resource-desc">视觉-语言预训练</div>
+                </a>
+                <a href="docs/07_models.md" class="resource-card">
+                    <div class="card-actions">
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
+                    </div>
+                    <div class="resource-icon">⚡</div>
+                    <div class="resource-title">更多模型</div>
+                    <div class="resource-desc">完整模型库</div>
+                </a>
+                <a href="docs/07_papers.md" class="resource-card">
+                    <div class="card-actions">
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="resource-icon">📄</div>
-                    <div class="resource-title">论文精读</div>
-                    <div class="resource-desc">经典论文解读与笔记</div>
-                </div>
-
-                <div class="resource-card">
+                    <div class="resource-title">经典论文</div>
+                    <div class="resource-desc">必读论文精选</div>
+                </a>
+                <a href="https://qupath.github.io/" target="_blank" class="resource-card">
                     <div class="card-actions">
-                        <button class="card-btn edit" onclick="editCard(this, 'resources')">✏️</button>
-                        <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
+                    </div>
+                    <div class="resource-icon">🖼️</div>
+                    <div class="resource-title">QuPath</div>
+                    <div class="resource-desc">病理图像标注工具</div>
+                </a>
+                <a href="https://openslide.org/" target="_blank" class="resource-card">
+                    <div class="card-actions">
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
+                    </div>
+                    <div class="resource-icon">🔧</div>
+                    <div class="resource-title">OpenSlide</div>
+                    <div class="resource-desc">WSI读取库</div>
+                </a>
+                <a href="docs/07_tools.md" class="resource-card">
+                    <div class="card-actions">
+                        <button class="card-btn edit" onclick="event.preventDefault();">✏️</button>
+                        <button class="card-btn delete" onclick="event.preventDefault();">🗑️</button>
                     </div>
                     <div class="resource-icon">🛠️</div>
-                    <div class="resource-title">工具推荐</div>
-                    <div class="resource-desc">开发工具与科研软件</div>
-                </div>
+                    <div class="resource-title">更多工具</div>
+                    <div class="resource-desc">完整工具列表</div>
+                </a>
             </div>
-        </div>
-    </div>
-
-    <!-- 编辑模态框 -->
-    <div class="modal" id="editModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modalTitle">编辑卡片</h3>
-                <button class="modal-close" onclick="closeModal()">✕</button>
-            </div>
-            <form id="editForm" onsubmit="saveCard(event)">
-                <div class="form-group">
-                    <label class="form-label">图标</label>
-                    <input type="text" class="form-input" id="cardIcon" placeholder="选择emoji">
-                    <div class="emoji-picker" id="emojiPicker"></div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">标题</label>
-                    <input type="text" class="form-input" id="cardTitle" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">描述</label>
-                    <textarea class="form-textarea" id="cardDesc"></textarea>
-                </div>
-                <div class="form-group" id="tagGroup">
-                    <label class="form-label">标签</label>
-                    <input type="text" class="form-input" id="cardTag">
-                </div>
-                <div class="form-group" id="numberGroup" style="display:none;">
-                    <label class="form-label">序号</label>
-                    <input type="number" class="form-input" id="cardNumber" min="1">
-                </div>
-                <div class="modal-actions">
-                    <button type="button" class="btn btn-secondary" onclick="closeModal()">取消</button>
-                    <button type="submit" class="btn btn-primary">保存</button>
-                </div>
-            </form>
         </div>
     </div>
 
     <script>
-        const EMOJI_LIST = ['📚', '💻', '☁️', '📝', '🤗', '✨', '🐙', '🔬', '🏆', '📈', '🐳', '🔥', '📊', '🤖', '📄', '🛠️', '🔍', '🧬', '🏥', '💊', '⏱️', '🎯', '📥', '🔧', '🧠', '💡', '🎨', '🚀', '⚡', '🌟', '💪', '🎓', '📱', '💰', '🔐', '🌐', '📡', '🎮', '🎵', '📷', '🎬', '📺'];
-
         let isEditMode = false;
-        let currentEditCard = null;
-        let currentEditSection = null;
 
         window.addEventListener('DOMContentLoaded', function () {
-            initEmojiPicker();
             document.addEventListener('keydown', function (e) {
                 if (e.ctrlKey && e.shiftKey && e.key === 'E') {
                     e.preventDefault();
@@ -1063,17 +925,6 @@
                 }
             });
         });
-
-        function initEmojiPicker() {
-            const picker = document.getElementById('emojiPicker');
-            EMOJI_LIST.forEach(emoji => {
-                const span = document.createElement('span');
-                span.className = 'emoji-option';
-                span.textContent = emoji;
-                span.onclick = () => document.getElementById('cardIcon').value = emoji;
-                picker.appendChild(span);
-            });
-        }
 
         function toggleEditMode() {
             isEditMode = !isEditMode;
@@ -1089,194 +940,6 @@
                 text.textContent = '🔓 编辑模式';
                 document.body.classList.remove('edit-mode');
             }
-        }
-
-        function addCard(section) {
-            currentEditCard = null;
-            currentEditSection = section;
-            document.getElementById('modalTitle').textContent = '添加新卡片';
-            document.getElementById('editForm').reset();
-
-            // 根据不同section显示不同字段
-            if (section === 'flow') {
-                document.getElementById('numberGroup').style.display = 'block';
-                document.getElementById('tagGroup').style.display = 'none';
-            } else if (section === 'tools') {
-                document.getElementById('tagGroup').style.display = 'block';
-                document.getElementById('numberGroup').style.display = 'none';
-            } else {
-                document.getElementById('tagGroup').style.display = 'none';
-                document.getElementById('numberGroup').style.display = 'none';
-            }
-
-            document.getElementById('editModal').classList.add('active');
-        }
-
-        function editCard(btn, section) {
-            currentEditSection = section;
-            currentEditCard = btn.closest('.flow-step, .tool-card, .task-card, .project-card, .resource-card');
-            document.getElementById('modalTitle').textContent = '编辑卡片';
-
-            // 提取当前卡片信息
-            let icon, title, desc, tag, number;
-
-            if (section === 'flow') {
-                number = currentEditCard.querySelector('.step-number')?.textContent;
-                icon = currentEditCard.querySelector('.step-icon')?.textContent;
-                title = currentEditCard.querySelector('.step-title')?.textContent;
-                desc = currentEditCard.querySelector('.step-desc')?.innerHTML.replace(/<br>/g, '\n');
-                document.getElementById('numberGroup').style.display = 'block';
-                document.getElementById('tagGroup').style.display = 'none';
-                document.getElementById('cardNumber').value = number;
-            } else if (section === 'tools') {
-                icon = currentEditCard.querySelector('.tool-logo')?.textContent;
-                title = currentEditCard.querySelector('.tool-name')?.textContent;
-                desc = currentEditCard.querySelector('.tool-desc')?.textContent;
-                tag = currentEditCard.querySelector('.tool-tag')?.textContent;
-                document.getElementById('tagGroup').style.display = 'block';
-                document.getElementById('numberGroup').style.display = 'none';
-                document.getElementById('cardTag').value = tag;
-            } else if (section === 'tasks') {
-                icon = currentEditCard.querySelector('.task-icon')?.textContent;
-                title = currentEditCard.querySelector('.task-title')?.textContent;
-                desc = currentEditCard.querySelector('.task-desc')?.innerHTML.replace(/<br>/g, '\n');
-            } else if (section === 'resources') {
-                icon = currentEditCard.querySelector('.resource-icon')?.textContent;
-                title = currentEditCard.querySelector('.resource-title')?.textContent;
-                desc = currentEditCard.querySelector('.resource-desc')?.textContent;
-            } else if (section === 'projects') {
-                title = currentEditCard.querySelector('.project-title')?.textContent;
-                desc = currentEditCard.querySelector('.project-desc')?.textContent;
-            }
-
-            document.getElementById('cardIcon').value = icon || '';
-            document.getElementById('cardTitle').value = title || '';
-            document.getElementById('cardDesc').value = desc || '';
-
-            document.getElementById('editModal').classList.add('active');
-        }
-
-        function deleteCard(btn) {
-            if (confirm('确定删除这个卡片吗？')) {
-                btn.closest('.flow-step, .tool-card, .task-card, .project-card, .resource-card').remove();
-            }
-        }
-
-        function closeModal() {
-            document.getElementById('editModal').classList.remove('active');
-        }
-
-        function saveCard(e) {
-            e.preventDefault();
-
-            const icon = document.getElementById('cardIcon').value;
-            const title = document.getElementById('cardTitle').value;
-            const desc = document.getElementById('cardDesc').value.replace(/\n/g, '<br>');
-            const tag = document.getElementById('cardTag').value;
-            const number = document.getElementById('cardNumber').value;
-
-            if (currentEditCard) {
-                // 编辑现有卡片
-                if (currentEditSection === 'flow') {
-                    currentEditCard.querySelector('.step-number').textContent = number;
-                    currentEditCard.querySelector('.step-icon').textContent = icon;
-                    currentEditCard.querySelector('.step-title').textContent = title;
-                    currentEditCard.querySelector('.step-desc').innerHTML = desc;
-                } else if (currentEditSection === 'tools') {
-                    currentEditCard.querySelector('.tool-logo').textContent = icon;
-                    currentEditCard.querySelector('.tool-name').textContent = title;
-                    currentEditCard.querySelector('.tool-desc').textContent = desc;
-                    currentEditCard.querySelector('.tool-tag').textContent = tag;
-                } else if (currentEditSection === 'tasks') {
-                    currentEditCard.querySelector('.task-icon').textContent = icon;
-                    currentEditCard.querySelector('.task-title').textContent = title;
-                    currentEditCard.querySelector('.task-desc').innerHTML = desc;
-                } else if (currentEditSection === 'resources') {
-                    currentEditCard.querySelector('.resource-icon').textContent = icon;
-                    currentEditCard.querySelector('.resource-title').textContent = title;
-                    currentEditCard.querySelector('.resource-desc').textContent = desc;
-                } else if (currentEditSection === 'projects') {
-                    currentEditCard.querySelector('.project-title').textContent = title;
-                    currentEditCard.querySelector('.project-desc').textContent = desc;
-                }
-            } else {
-                // 添加新卡片
-                const section = document.querySelector(`[data-section="${currentEditSection}"]`);
-                const grid = section.querySelector('.flow-steps, .tools-grid, .tasks-grid, .projects-grid, .resources-grid');
-
-                let newCard;
-                if (currentEditSection === 'flow') {
-                    newCard = document.createElement('div');
-                    newCard.className = 'flow-step';
-                    newCard.innerHTML = `
-                        <div class="card-actions">
-                            <button class="card-btn edit" onclick="editCard(this, 'flow')">✏️</button>
-                            <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
-                        </div>
-                        <div class="step-number">${number}</div>
-                        <div class="step-icon">${icon}</div>
-                        <div class="step-title">${title}</div>
-                        <div class="step-desc">${desc}</div>
-                    `;
-                } else if (currentEditSection === 'tools') {
-                    newCard = document.createElement('div');
-                    newCard.className = 'tool-card';
-                    newCard.innerHTML = `
-                        <div class="card-actions">
-                            <button class="card-btn edit" onclick="editCard(this, 'tools')">✏️</button>
-                            <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
-                        </div>
-                        <div class="tool-logo">${icon}</div>
-                        <div class="tool-name">${title}</div>
-                        <div class="tool-desc">${desc}</div>
-                        <span class="tool-tag">${tag}</span>
-                    `;
-                } else if (currentEditSection === 'tasks') {
-                    newCard = document.createElement('div');
-                    newCard.className = 'task-card';
-                    newCard.innerHTML = `
-                        <div class="card-actions">
-                            <button class="card-btn edit" onclick="editCard(this, 'tasks')">✏️</button>
-                            <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
-                        </div>
-                        <div class="task-icon">${icon}</div>
-                        <div class="task-title">${title}</div>
-                        <div class="task-desc">${desc}</div>
-                    `;
-                } else if (currentEditSection === 'resources') {
-                    newCard = document.createElement('div');
-                    newCard.className = 'resource-card';
-                    newCard.innerHTML = `
-                        <div class="card-actions">
-                            <button class="card-btn edit" onclick="editCard(this, 'resources')">✏️</button>
-                            <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
-                        </div>
-                        <div class="resource-icon">${icon}</div>
-                        <div class="resource-title">${title}</div>
-                        <div class="resource-desc">${desc}</div>
-                    `;
-                } else if (currentEditSection === 'projects') {
-                    newCard = document.createElement('div');
-                    newCard.className = 'project-card';
-                    newCard.innerHTML = `
-                        <div class="card-actions">
-                            <button class="card-btn edit" onclick="editCard(this, 'projects')">✏️</button>
-                            <button class="card-btn delete" onclick="deleteCard(this)">🗑️</button>
-                        </div>
-                        <div class="project-header">
-                            <div class="project-title">${title}</div>
-                            <div class="difficulty">⭐⭐⭐</div>
-                        </div>
-                        <div class="project-desc">${desc}</div>
-                        <div class="project-tech"><strong>技术栈:</strong> 待补充</div>
-                        <a href="#" class="project-link">查看详情 →</a>
-                    `;
-                }
-
-                grid.appendChild(newCard);
-            }
-
-            closeModal();
         }
     </script>
 </body>
