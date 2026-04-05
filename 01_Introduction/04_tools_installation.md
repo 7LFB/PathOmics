@@ -1,3 +1,0 @@
-# Tools Installation
-
-Placeholder content.

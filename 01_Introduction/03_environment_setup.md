@@ -1,3 +1,0 @@
-# Environment Setup
-
-Placeholder content.

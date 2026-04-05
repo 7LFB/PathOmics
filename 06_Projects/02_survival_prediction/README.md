@@ -1,3 +1,0 @@
-# Survival Prediction
-
-Project overview.

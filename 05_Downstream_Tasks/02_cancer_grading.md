@@ -1,3 +1,0 @@
-# Cancer Grading
-
-Placeholder content.

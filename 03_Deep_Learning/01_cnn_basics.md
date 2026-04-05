@@ -1,3 +1,0 @@
-# CNN Basics
-
-Placeholder content.

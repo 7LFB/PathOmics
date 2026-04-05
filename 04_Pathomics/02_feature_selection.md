@@ -1,3 +1,0 @@
-# Feature Selection
-
-Placeholder content.

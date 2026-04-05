@@ -1,3 +1,0 @@
-# Treatment Response
-
-Placeholder content.

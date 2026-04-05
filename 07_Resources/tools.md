@@ -1,3 +1,0 @@
-# Tools
-
-Placeholder content.

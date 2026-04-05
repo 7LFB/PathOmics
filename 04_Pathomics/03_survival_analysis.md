@@ -1,3 +1,0 @@
-# Survival Analysis
-
-Placeholder content.

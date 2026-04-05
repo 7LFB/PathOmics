@@ -1,3 +1,0 @@
-# Biomarker Discovery
-
-Placeholder content.

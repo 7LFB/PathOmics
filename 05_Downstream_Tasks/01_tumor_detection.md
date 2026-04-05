@@ -1,3 +1,0 @@
-# Tumor Detection
-
-Placeholder content.

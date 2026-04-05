@@ -1,3 +1,0 @@
-# Multimodal Integration
-
-Project overview.

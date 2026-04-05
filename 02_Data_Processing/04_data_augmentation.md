@@ -1,3 +1,0 @@
-# Data Augmentation
-
-Placeholder content.

@@ -1,3 +1,0 @@
-# Feature Extraction
-
-Placeholder content.

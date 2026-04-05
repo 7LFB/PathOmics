@@ -1,3 +1,0 @@
-# WSI Formats
-
-Placeholder content.
