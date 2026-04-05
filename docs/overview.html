@@ -16,17 +16,16 @@
 
         body {
             font-family: 'Arial', 'Microsoft YaHei', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f8fafc;
             color: #333;
             line-height: 1.6;
         }
 
         /* 导航栏 */
         .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+            background: white;
             padding: 15px 0;
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -74,6 +73,8 @@
         }
 
         .edit-mode-btn {
+            display: none;
+            /* 默认隐藏 */
             background: linear-gradient(135deg, #667eea, #764ba2);
             color: white !important;
             padding: 8px 16px;
@@ -100,14 +101,19 @@
         /* 标题区域 */
         .hero {
             text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
+            padding: 60px 30px;
+            border-radius: 20px;
             margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
         }
 
         .hero h1 {
             font-size: 2.5em;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            color: white;
         }
 
         .hero p {
@@ -118,10 +124,11 @@
         /* 拖拽相关样式 */
         .flow-section {
             background: white;
-            border-radius: 20px;
+            border-radius: 16px;
             padding: 30px;
             margin-bottom: 25px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
             transition: all 0.3s;
             position: relative;
         }
@@ -145,8 +152,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
         }
 
         .section-title {
@@ -184,7 +191,7 @@
         }
 
         .flow-step {
-            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
             border: 2px solid #e2e8f0;
             border-radius: 12px;
             padding: 20px 15px;
@@ -211,7 +218,7 @@
 
         .flow-step:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
             border-color: #667eea;
         }
 
@@ -296,7 +303,7 @@
 
         .tool-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
             border-color: var(--tool-color, #667eea);
         }
 
@@ -415,12 +422,12 @@
             cursor: pointer;
             transition: all 0.3s ease;
             text-decoration: none;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
         }
 
         .task-card:hover {
             transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
         }
 
         .task-card.dragging {
@@ -467,7 +474,7 @@
 
         .project-card:hover {
             border-color: #667eea;
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.1);
             transform: translateY(-3px);
         }
 
@@ -552,7 +559,7 @@
         .resource-card:hover {
             border-color: #667eea;
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.1);
         }
 
         .resource-card.dragging {
@@ -597,14 +604,14 @@
             justify-content: center;
             text-decoration: none;
             font-size: 1.5em;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
             transition: all 0.3s;
             z-index: 999;
         }
 
         .back-to-top:hover {
             transform: translateY(-5px);
-            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
         }
 
         /* 响应式设计 */
@@ -667,7 +674,7 @@
             <h1>🔬 病理图像AI分析教程</h1>
             <div class="navbar-links">
                 <a href="index.html">首页</a>
-                <button class="edit-mode-btn" onclick="toggleEditMode()">
+                <button class="edit-mode-btn" id="editModeBtn" onclick="toggleEditMode()">
                     <span id="edit-mode-text">🔓 编辑模式</span>
                 </button>
                 <a href="https://github.com/your-username/pathology-ai-tutorial" target="_blank">GitHub</a>
@@ -680,7 +687,7 @@
         <!-- 标题区域 -->
         <div class="hero">
             <h1>🎯 学习路线图</h1>
-            <p>从数据输入到临床应用的完整AI病理分析流程 | 💡 点击"编辑模式"可拖动调整顺序</p>
+            <p>从数据输入到临床应用的完整AI病理分析流程</p>
         </div>
 
         <!-- 主流程 -->
@@ -954,12 +961,95 @@
     <a href="#" class="back-to-top">↑</a>
 
     <script>
+        // ============= 配置区域 =============
+        const REPO_OWNER = 'your-username';  // 修改为你的GitHub用户名
+        const REPO_NAME = 'pathology-ai-tutorial';  // 修改为你的仓库名
+
         let isEditMode = false;
         let draggedElement = null;
         let draggedSection = null;
+        let userPermission = null;
 
-        // 切换编辑模式
+        // ============= 权限检查 =============
+        async function checkUserPermission() {
+            try {
+                // 方法1: 检查GitHub登录状态（通过GitHub API）
+                const response = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/collaborators`, {
+                    headers: {
+                        'Accept': 'application/vnd.github.v3+json'
+                    },
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const collaborators = await response.json();
+                    // 检查当前用户是否在协作者列表中
+                    const currentUser = await getCurrentUser();
+                    if (currentUser && collaborators.some(c => c.login === currentUser.login)) {
+                        userPermission = 'write';
+                        document.getElementById('editModeBtn').style.display = 'block';
+                        return true;
+                    }
+                }
+
+                // 方法2: 简单的本地密码验证（备用方案）
+                const savedPassword = localStorage.getItem('edit_password');
+                if (savedPassword === 'your-secret-password-here') {  // 修改为你的密码
+                    userPermission = 'write';
+                    document.getElementById('editModeBtn').style.display = 'block';
+                    return true;
+                }
+
+                return false;
+            } catch (error) {
+                console.log('权限检查失败，使用备用验证');
+                // 备用方案：密码验证
+                const savedPassword = localStorage.getItem('edit_password');
+                if (savedPassword === 'your-secret-password-here') {
+                    userPermission = 'write';
+                    document.getElementById('editModeBtn').style.display = 'block';
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        async function getCurrentUser() {
+            try {
+                const response = await fetch('https://api.github.com/user', {
+                    credentials: 'include'
+                });
+                if (response.ok) {
+                    return await response.json();
+                }
+            } catch (error) {
+                console.log('获取用户信息失败');
+            }
+            return null;
+        }
+
+        // 密码验证（备用方案）
+        function promptPasswordAuth() {
+            const password = prompt('请输入编辑密码：');
+            if (password === 'your-secret-password-here') {  // 修改为你的密码
+                localStorage.setItem('edit_password', password);
+                userPermission = 'write';
+                document.getElementById('editModeBtn').style.display = 'block';
+                alert('✅ 验证成功！编辑模式已启用');
+                return true;
+            } else if (password !== null) {
+                alert('❌ 密码错误');
+            }
+            return false;
+        }
+
+        // ============= 编辑模式切换 =============
         function toggleEditMode() {
+            if (!userPermission) {
+                alert('❌ 您没有编辑权限');
+                return;
+            }
+
             isEditMode = !isEditMode;
             const btn = document.querySelector('.edit-mode-btn');
             const text = document.getElementById('edit-mode-text');
@@ -979,23 +1069,20 @@
             }
         }
 
-        // 启用拖拽
+        // ============= 拖拽功能 =============
         function enableDragging() {
-            // 启用栏目拖拽
             const sections = document.querySelectorAll('.flow-section');
             sections.forEach(section => {
                 section.setAttribute('draggable', 'true');
                 section.classList.add('draggable');
             });
 
-            // 启用卡片拖拽
             const cards = document.querySelectorAll('.flow-step, .tool-card, .task-card, .project-card, .resource-card');
             cards.forEach(card => {
                 card.setAttribute('draggable', 'true');
             });
         }
 
-        // 禁用拖拽
         function disableDragging() {
             const sections = document.querySelectorAll('.flow-section');
             sections.forEach(section => {
@@ -1009,7 +1096,6 @@
             });
         }
 
-        // 栏目拖拽事件
         document.addEventListener('dragstart', function (e) {
             if (!isEditMode) return;
 
@@ -1037,7 +1123,6 @@
                 draggedElement = null;
             }
 
-            // 移除所有 drag-over 类
             document.querySelectorAll('.drag-over').forEach(el => {
                 el.classList.remove('drag-over');
             });
@@ -1050,7 +1135,6 @@
             const target = e.target.closest('.flow-section, .flow-step, .tool-card, .task-card, .project-card, .resource-card');
             if (!target) return;
 
-            // 栏目拖拽
             if (draggedSection && target.classList.contains('flow-section') && target !== draggedSection) {
                 target.classList.add('drag-over');
                 const container = target.parentElement;
@@ -1063,7 +1147,6 @@
                 }
             }
 
-            // 卡片拖拽
             if (draggedElement && target !== draggedElement) {
                 const draggedClass = draggedElement.className.split(' ')[0];
                 const targetClass = target.className.split(' ')[0];
@@ -1105,20 +1188,18 @@
             }, { offset: Number.NEGATIVE_INFINITY }).element;
         }
 
-        // 保存布局到 localStorage
+        // ============= 布局保存 =============
         function saveLayout() {
             const layout = {
                 sections: [],
                 cards: {}
             };
 
-            // 保存栏目顺序
             const sections = document.querySelectorAll('.flow-section');
             sections.forEach((section, index) => {
                 const sectionId = section.getAttribute('data-section');
                 layout.sections.push(sectionId);
 
-                // 保存每个栏目内卡片的顺序
                 const grid = section.querySelector('.flow-steps, .tools-grid, .tasks-grid, .projects-grid, .resources-grid');
                 if (grid) {
                     const cards = grid.children;
@@ -1130,7 +1211,6 @@
             console.log('✅ 布局已保存');
         }
 
-        // 加载布局
         function loadLayout() {
             const savedLayout = localStorage.getItem('pageLayout');
             if (!savedLayout) return;
@@ -1140,7 +1220,6 @@
                 const container = document.getElementById('mainContainer');
                 const sections = document.querySelectorAll('.flow-section');
 
-                // 恢复栏目顺序
                 layout.sections.forEach(sectionId => {
                     const section = document.querySelector(`[data-section="${sectionId}"]`);
                     if (section) {
@@ -1148,7 +1227,6 @@
                     }
                 });
 
-                // 恢复卡片顺序
                 Object.keys(layout.cards).forEach(sectionId => {
                     const section = document.querySelector(`[data-section="${sectionId}"]`);
                     if (section) {
@@ -1165,16 +1243,26 @@
             }
         }
 
-        // 页面加载时恢复布局
-        window.addEventListener('DOMContentLoaded', loadLayout);
-
-        // 重置布局
         function resetLayout() {
             if (confirm('确定要重置为默认布局吗？')) {
                 localStorage.removeItem('pageLayout');
                 location.reload();
             }
         }
+
+        // ============= 初始化 =============
+        window.addEventListener('DOMContentLoaded', async function () {
+            loadLayout();
+            await checkUserPermission();
+
+            // 添加快捷键 Ctrl+Shift+E 唤起密码验证
+            document.addEventListener('keydown', function (e) {
+                if (e.ctrlKey && e.shiftKey && e.key === 'E') {
+                    e.preventDefault();
+                    promptPasswordAuth();
+                }
+            });
+        });
     </script>
 </body>
 
