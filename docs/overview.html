@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>病理图像AI分析流程 - 交互式导航</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 流程图特定样式 */
+        .flow-container {
+            padding: 40px 20px;
+        }
+
+        .main-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 50px 0;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .flow-step:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .step-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .step-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .step-desc {
+            font-size: 0.9em;
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .arrow-right {
+            font-size: 2.5em;
+            color: #667eea;
+            flex-shrink: 0;
+        }
+
+        /* 下游任务网格 */
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .task-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+            text-decoration: none;
+            display: block;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.35);
+        }
+
+        .task-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .task-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .task-desc {
+            font-size: 1em;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .arrow-right {
+                display: none;
+            }
+
+            .main-flow {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <h1>🔬 病理图像AI分析教程</h1>
+            <div>
+                <a href="index.html">首页</a>
+                <a href="https://github.com/your-username/pathology-ai-tutorial" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <div class="container flow-container">
+        <h1>学习路线图</h1>
+        <p style="text-align: center; font-size: 1.1em; color: #718096; margin-bottom: 40px;">
+            点击下方任意模块，开始你的学习之旅
+        </p>
+
+        <!-- 主流程 -->
+        <div class="main-flow">
+            <a href="01_introduction.html" class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-icon">📥</div>
+                <div class="step-title">数据输入</div>
+                <div class="step-desc">WSI全切片图像<br>H&E染色<br>临床数据</div>
+            </a>
+
+            <div class="arrow-right">→</div>
+
+            <a href="02_data_processing.html" class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-icon">🔧</div>
+                <div class="step-title">预处理</div>
+                <div class="step-desc">Patch提取<br>颜色归一化<br>质量控制</div>
+            </a>
+
+            <div class="arrow-right">→</div>
+
+            <a href="03_deep_learning.html" class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-icon">🧠</div>
+                <div class="step-title">特征提取</div>
+                <div class="step-desc">CNN/Transformer<br>自监督学习<br>多实例学习</div>
+            </a>
+
+            <div class="arrow-right">→</div>
+
+            <a href="04_pathomics.html" class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-icon">📊</div>
+                <div class="step-title">病理组学</div>
+                <div class="step-desc">特征工程<br>降维分析<br>标志物发现</div>
+            </a>
+
+            <div class="arrow-right">→</div>
+
+            <a href="05_downstream_tasks.html" class="flow-step">
+                <div class="step-number">5</div>
+                <div class="step-icon">🎯</div>
+                <div class="step-title">下游任务</div>
+                <div class="step-desc">疾病诊断<br>预后预测<br>治疗决策</div>
+            </a>
+        </div>
+
+        <!-- 下游任务详细 -->
+        <h2>🎯 主要应用场景</h2>
+        <div class="tasks-grid">
+            <a href="05_downstream_tasks.html#detection" class="task-card">
+                <div class="task-icon">🔍</div>
+                <div class="task-title">病理检测</div>
+                <div class="task-desc">肿瘤检测、组织分割<br>细胞识别、病变定位</div>
+            </a>
+
+            <a href="04_pathomics.html" class="task-card">
+                <div class="task-icon">📊</div>
+                <div class="task-title">病理组学</div>
+                <div class="task-desc">特征提取、表型分析<br>生物标志物发现</div>
+            </a>
+
+            <a href="05_downstream_tasks.html#survival" class="task-card">
+                <div class="task-icon">⏱️</div>
+                <div class="task-title">预后预测</div>
+                <div class="task-desc">生存分析、复发预测<br>风险分层评估</div>
+            </a>
+
+            <a href="05_downstream_tasks.html#mutation" class="task-card">
+                <div class="task-icon">🧬</div>
+                <div class="task-title">基因预测</div>
+                <div class="task-desc">突变状态预测<br>分子分型推断</div>
+            </a>
+
+            <a href="05_downstream_tasks.html#grading" class="task-card">
+                <div class="task-icon">🏥</div>
+                <div class="task-title">辅助诊断</div>
+                <div class="task-desc">疾病分级、亚型分类<br>质量控制评估</div>
+            </a>
+
+            <a href="05_downstream_tasks.html#treatment" class="task-card">
+                <div class="task-icon">💊</div>
+                <div class="task-title">治疗响应</div>
+                <div class="task-desc">疗效预测、药物选择<br>个性化治疗方案</div>
+            </a>
+        </div>
+
+        <!-- 实战项目 -->
+        <h2>💼 实战项目</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>项目1：肺癌亚型分类 ⭐⭐⭐</h3>
+                <p>区分肺腺癌(LUAD)和肺鳞癌(LUSC)</p>
+                <p><strong>技术栈:</strong> ResNet50 + MIL</p>
+                <a href="06_projects.html#project1" class="btn">查看详情</a>
+            </div>
+
+            <div class="card">
+                <h3>项目2：生存预测模型 ⭐⭐⭐⭐</h3>
+                <p>基于病理图像预测患者预后</p>
+                <p><strong>技术栈:</strong> CLAM + Cox回归</p>
+                <a href="06_projects.html#project2" class="btn">查看详情</a>
+            </div>
+
+            <div class="card">
+                <h3>项目3：多模态整合 ⭐⭐⭐⭐⭐</h3>
+                <p>融合病理、基因组、临床数据</p>
+                <p><strong>技术栈:</strong> 多模态Transformer</p>
+                <a href="06_projects.html#project3" class="btn">查看详情</a>
+            </div>
+        </div>
+
+        <!-- 资源库 -->
+        <h2>📚 学习资源</h2>
+        <div class="grid">
+            <a href="07_resources.html#datasets" class="card">
+                <h3>📊 公开数据集</h3>
+                <p>TCGA、Camelyon、PANDA等</p>
+            </a>
+
+            <a href="07_resources.html#models" class="card">
+                <h3>🤖 预训练模型</h3>
+                <p>UNI、Virchow、CONCH等</p>
+            </a>
+
+            <a href="07_resources.html#papers" class="card">
+                <h3>📄 论文精读</h3>
+                <p>经典论文解读与笔记</p>
+            </a>
+
+            <a href="07_resources.html#tools" class="card">
+                <h3>🛠️ 工具推荐</h3>
+                <p>开发工具与科研软件</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- 返回顶部 -->
+    <a href="#" class="back-to-top">↑</a>
+</body>
+
+</html>
