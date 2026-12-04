@@ -15,3 +15,10 @@
 5. 下游任务建模与评估：[05_Downstream_Tasks](05_Downstream_Tasks/README.md)
 6. 实战项目：[06_Projects](06_Projects/README.md)
 7. 资源索引：[07_Resources](07_Resources/README.md)
+
+## 维护揭榜项目和知识专题
+
+- 揭榜项目卡片在 `docs/cards/projects/`，知识卡片在 `docs/cards/knowledge/`。每张卡片对应一个 Markdown 文件。
+- 按现有文件的格式填写一级标题、摘要和元数据。项目卡片填写分类、详情地址、奖金、目标和周期。新增卡片时，在 `docs/challenges/` 或 `docs/knowledge/` 添加对应详情页。
+- GitHub Pages 构建会自动生成卡片榜单。要本地预览，在仓库根目录运行 `python3 scripts/build_cards.py` 和 `python3 -m http.server --directory docs 8000`。
+- 卡片热度取 GitHub Discussions 的反应总数，由 Pages 定时汇总。展开卡片的「点赞」后可在原地授权、点赞或撤回反应。

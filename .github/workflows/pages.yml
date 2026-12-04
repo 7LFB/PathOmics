@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'scripts/build_cards.py'
       - '.github/workflows/pages.yml'
   schedule:
     - cron: '17 * * * *'
@@ -29,6 +30,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Build Markdown card lists
+        run: python3 scripts/build_cards.py
       - name: Generate shared discussion heat
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -37,15 +40,10 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const [owner, name] = process.env.GH_REPOSITORY.split('/');
-          const paths = [
-            '/PathOmics/challenges/generalization.html',
-            '/PathOmics/challenges/segmentation.html',
-            '/PathOmics/challenges/multimodal.html',
-            '/PathOmics/challenges/response.html',
-            '/PathOmics/knowledge/pathology.html',
-            '/PathOmics/knowledge/drug-development.html',
-            '/PathOmics/knowledge/omics.html'
-          ];
+          const paths = ['projects', 'knowledge'].flatMap(section => {
+            const page = fs.readFileSync(`docs/${section}.html`, 'utf8');
+            return [...page.matchAll(/data-detail="([^"]+)"/g)].map(match => match[1]);
+          });
           const query = 'query($owner:String!,$name:String!,$categoryId:ID!,$after:String){repository(owner:$owner,name:$name){discussions(first:100,categoryId:$categoryId,after:$after){nodes{title reactionGroups{reactors{totalCount}}}pageInfo{hasNextPage endCursor}}}}';
           const discussions = [];
           let after = null;
@@ -64,8 +62,10 @@ jobs:
           const heat = Object.fromEntries(paths.map(path => [path, 0]));
           for (const discussion of discussions) {
             for (const path of paths) {
-              if (discussion.title.includes(path.replace('/PathOmics', ''))) {
-                heat[path] = discussion.reactionGroups.reduce((sum, group) => sum + group.reactors.totalCount, 0);
+              const term = path.replace(/\.html$/, '');
+              const title = discussion.title.replace(/\.html$/, '');
+              if (title === term || title.endsWith('/' + term)) {
+                heat[path] = Math.max(heat[path], discussion.reactionGroups.reduce((sum, group) => sum + group.reactors.totalCount, 0));
               }
             }
           }
