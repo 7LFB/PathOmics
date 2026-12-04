@@ -25,12 +25,13 @@ def card_markup(path, section):
     category = escape(fields["分类"])
     description = escape(" ".join(summary.split()))
     meta = "".join(
-        f"<div><dt>{key}</dt><dd>{escape(fields[key])}</dd></div>"
-        for key in ("奖金", "目标", "周期") if key in fields
+        f'<div class="fact-{field}"><dt>{key}</dt><dd>{escape(fields[key])}</dd></div>'
+        for key, field in (("奖金", "reward"), ("目标", "goal"), ("周期", "duration"))
+        if key in fields
     )
     if section == "projects" and not all(key in fields for key in ("奖金", "目标", "周期")):
         raise ValueError(f"{path}: project cards require 奖金、目标、周期")
-    return href, f"""<li class="ranked-card" data-detail="{href}">
+    return href, f"""<li class="ranked-card" data-section="{section}" data-detail="{href}">
   <span class="card-rank" data-card-rank aria-hidden="true"></span>
   <div class="card-content">
     <span class="kicker">{category}</span>
@@ -39,10 +40,9 @@ def card_markup(path, section):
     {f'<dl class="card-facts">{meta}</dl>' if meta else ''}
   </div>
   <div class="card-actions">
-    <button class="card-like" type="button" aria-pressed="false" aria-label="点赞 · {title}" data-like>
+    <button class="card-like" type="button" disabled aria-pressed="false" aria-label="点赞 · {title}" data-like>
       <span data-like-icon aria-hidden="true">♡</span>
       <span data-heat-count aria-live="polite">0</span>
-      <span data-like-text aria-hidden="true">点赞</span>
     </button>
     <a class="card-link" href="{href}">查看详情 ↗</a>
   </div>
