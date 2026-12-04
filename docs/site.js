@@ -3,106 +3,63 @@
   if (!list) return;
 
   const cards = [...list.children];
-  const counts = new Map();
-  const widgets = new Map();
-  const giscus = 'https://giscus.app';
-  const sessionKey = 'giscus-session';
-  const page = new URL(location.href);
-  const returnedSession = page.searchParams.get('giscus');
-  page.searchParams.delete('giscus');
-  page.hash = '';
-  let session = returnedSession || '';
+  const storageKey = 'pathomics-card-likes-v1';
+  const sharedCounts = new Map();
+  let likes = readLikes();
 
-  try {
-    if (returnedSession) localStorage.setItem(sessionKey, JSON.stringify(returnedSession));
-    else session = JSON.parse(localStorage.getItem(sessionKey)) || '';
-  } catch {
-    // The current page can still use a session returned from GitHub.
+  function readLikes() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      return new Set(Array.isArray(saved) ? saved : []);
+    } catch {
+      return new Set();
+    }
   }
-  if (returnedSession) history.replaceState(null, '', page.href + location.hash);
 
-  function rankCards() {
+  function score(card) {
+    return (sharedCounts.get(card.dataset.detail) ?? 0) + Number(likes.has(card.dataset.detail));
+  }
+
+  function render() {
     const focused = document.activeElement;
-    const sorted = [...cards].sort((a, b) => (counts.get(b) ?? -1) - (counts.get(a) ?? -1));
+    const sorted = [...cards].sort((a, b) => score(b) - score(a));
     sorted.forEach((card, index) => {
-      if (list.children[index] !== card) {
-        if (list.moveBefore) list.moveBefore(card, list.children[index]);
-        else list.insertBefore(card, list.children[index]);
-      }
+      const liked = likes.has(card.dataset.detail);
+      const button = card.querySelector('[data-like]');
+      if (list.children[index] !== card) list.insertBefore(card, list.children[index]);
       card.querySelector('[data-card-rank]').textContent = index + 1;
-      card.querySelector('[data-heat-count]').textContent = counts.get(card) ?? '—';
+      button.setAttribute('aria-pressed', String(liked));
+      button.querySelector('[data-like-icon]').textContent = liked ? '♥' : '♡';
+      button.querySelector('[data-heat-count]').textContent = score(card);
+      button.querySelector('[data-like-text]').textContent = liked ? '已赞' : '点赞';
     });
     if (focused && list.contains(focused) && document.activeElement !== focused) {
       focused.focus({ preventScroll: true });
     }
   }
 
-  function openWidget(card, panel, origin) {
-    const detail = new URL(card.dataset.detail, page);
-    const term = detail.pathname.slice(1).replace(/\.html$/, '');
-    const params = new URLSearchParams({
-      origin, session, term,
-      backLink: detail.href,
-      repo: '7LFB/PathOmics',
-      repoId: 'R_kgDOQZQs-w',
-      category: 'Announcements',
-      categoryId: 'DIC_kwDOQZQs-84DMnql',
-      strict: '0',
-      reactionsEnabled: '1',
-      emitMetadata: '1',
-      inputPosition: 'bottom',
-      theme: 'light',
-    });
-    const frame = document.createElement('iframe');
-    frame.className = 'reaction-frame';
-    frame.title = card.querySelector('h3').textContent + ' · 点赞与讨论';
-    frame.src = giscus + '/zh-CN/widget?' + params;
-    panel.replaceChildren(frame);
-    widgets.set(card, { frame, params });
-  }
-
   for (const card of cards) {
-    const control = card.querySelector('details');
-    const panel = card.querySelector('[data-reaction-panel]');
-    const slug = card.dataset.detail.split('/').pop().replace(/\.html$/, '');
-    control.id = 'react-' + slug;
-    const origin = page.href + '#' + control.id;
-    control.addEventListener('toggle', () => {
-      if (control.open && !widgets.has(card)) openWidget(card, panel, origin);
+    card.querySelector('[data-like]').addEventListener('click', () => {
+      const detail = card.dataset.detail;
+      if (likes.has(detail)) likes.delete(detail);
+      else likes.add(detail);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify([...likes]));
+      } catch {
+        // The vote still applies for the current page when storage is unavailable.
+      }
+      render();
     });
-    if (location.hash === '#' + control.id) control.open = true;
   }
 
-  window.addEventListener('message', (event) => {
-    const message = event.data?.giscus;
-    if (event.origin !== giscus || !message) return;
-    for (const [card, widget] of widgets) {
-      if (widget.frame.contentWindow !== event.source) continue;
-      if (Number.isFinite(message.resizeHeight) && message.resizeHeight > 0) {
-        widget.frame.style.height = message.resizeHeight + 'px';
-      }
-      const count = message.discussion?.reactionCount;
-      if (Number.isInteger(count) && count >= 0 && counts.get(card) !== count) {
-        counts.set(card, count);
-        rankCards();
-      }
-      if (session && (message.signOut || /Bad credentials|Invalid state value|State has expired/.test(message.error || ''))) {
-        session = '';
-        try {
-          localStorage.removeItem(sessionKey);
-        } catch {
-          // Storage can be disabled by the browser.
-        }
-        for (const { frame, params } of widgets.values()) {
-          params.delete('session');
-          frame.src = giscus + '/zh-CN/widget?' + params;
-        }
-      }
-      break;
+  window.addEventListener('storage', (event) => {
+    if (event.key === storageKey || event.key === null) {
+      likes = readLikes();
+      render();
     }
   });
 
-  rankCards();
+  render();
   fetch('heat.json', { cache: 'no-store' })
     .then((response) => {
       if (!response.ok) throw new Error('Heat data unavailable');
@@ -110,13 +67,12 @@
     })
     .then((heat) => {
       for (const card of cards) {
-        if (counts.has(card)) continue;
-        const count = heat[card.dataset.detail];
-        if (Number.isInteger(count) && count >= 0) counts.set(card, count);
+        const detail = card.dataset.detail;
+        if (Number.isInteger(heat[detail]) && heat[detail] >= 0) sharedCounts.set(detail, heat[detail]);
       }
-      rankCards();
+      render();
     })
     .catch(() => {
-      document.querySelector('[data-heat-status]').textContent = '全站热度暂不可用，可展开卡片点赞';
+      document.querySelector('[data-heat-status]').textContent = '全站热度暂不可用；当前仅显示本浏览器的点赞';
     });
 })();

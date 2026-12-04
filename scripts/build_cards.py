@@ -39,10 +39,11 @@ def card_markup(path, section):
     {f'<dl class="card-facts">{meta}</dl>' if meta else ''}
   </div>
   <div class="card-actions">
-    <details class="card-reactions">
-      <summary aria-label="点赞与讨论 · {title}">♡ <span data-heat-count>—</span><span class="like-label">点赞</span></summary>
-      <div data-reaction-panel></div>
-    </details>
+    <button class="card-like" type="button" aria-pressed="false" aria-label="点赞 · {title}" data-like>
+      <span data-like-icon aria-hidden="true">♡</span>
+      <span data-heat-count aria-live="polite">0</span>
+      <span data-like-text aria-hidden="true">点赞</span>
+    </button>
     <a class="card-link" href="{href}">查看详情 ↗</a>
   </div>
 </li>"""
