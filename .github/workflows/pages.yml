@@ -75,6 +75,19 @@ jobs:
           fs.writeFileSync('docs/heat.json', JSON.stringify(heat, null, 2) + '\n');
           console.log('Generated shared heat for', Object.keys(heat).length, 'items');
           NODE
+      - name: Configure shared voting endpoint
+        env:
+          VOTES_URL: ${{ vars.PATHOMICS_VOTES_URL }}
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          import os
+          from pathlib import Path
+
+          Path('docs/votes-config.json').write_text(json.dumps({
+              'endpoint': os.environ['VOTES_URL'].strip()
+          }))
+          PYTHON
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

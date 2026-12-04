@@ -3,76 +3,104 @@
   if (!list) return;
 
   const cards = [...list.children];
-  const storageKey = 'pathomics-card-likes-v1';
-  const sharedCounts = new Map();
-  let likes = readLikes();
+  const status = document.querySelector('[data-heat-status]');
+  const storageKey = 'pathomics-anonymous-voter';
+  let history = {};
+  let counts = {};
+  let liked = new Set();
+  let pending = null;
+  let endpoint;
+  let revision = 0;
+  let ready = false;
+  let voter;
 
-  function readLikes() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
-      return new Set(Array.isArray(saved) ? saved : []);
-    } catch {
-      return new Set();
+  function render() {
+    const focus = document.activeElement;
+    const score = (card) => {
+      const id = card.dataset.detail;
+      const increment = pending?.id === id ? Number(pending.liked) - Number(liked.has(id)) : 0;
+      return (history[id] ?? 0) + (counts[id] ?? 0) + increment;
+    };
+    const sorted = [...cards].sort((a, b) => score(b) - score(a));
+    sorted.forEach((card, index) => {
+      if (list.children[index] !== card) list.insertBefore(card, list.children[index]);
+      const id = card.dataset.detail;
+      const active = pending?.id === id ? pending.liked : liked.has(id);
+      const button = card.querySelector('[data-like]');
+      button.disabled = !ready;
+      button.setAttribute('aria-disabled', String(!ready || Boolean(pending)));
+      button.setAttribute('aria-pressed', String(active));
+      button.querySelector('[data-like-icon]').textContent = active ? '♥' : '♡';
+      button.querySelector('[data-heat-count]').textContent = score(card);
+      card.querySelector('[data-card-rank]').textContent = String(index + 1).padStart(2, '0');
+    });
+    if (focus && list.contains(focus) && document.activeElement !== focus) {
+      focus.focus({ preventScroll: true });
     }
   }
 
-  function score(card) {
-    return (sharedCounts.get(card.dataset.detail) ?? 0) + Number(likes.has(card.dataset.detail));
+  async function read(url, options) {
+    const response = await fetch(url, { cache: 'no-store', ...options });
+    if (!response.ok) throw new Error('Request failed');
+    return response.json();
   }
 
-  function render() {
-    const focused = document.activeElement;
-    const sorted = [...cards].sort((a, b) => score(b) - score(a));
-    sorted.forEach((card, index) => {
-      const liked = likes.has(card.dataset.detail);
-      const button = card.querySelector('[data-like]');
-      if (list.children[index] !== card) list.insertBefore(card, list.children[index]);
-      card.querySelector('[data-card-rank]').textContent = index + 1;
-      button.setAttribute('aria-pressed', String(liked));
-      button.querySelector('[data-like-icon]').textContent = liked ? '♥' : '♡';
-      button.querySelector('[data-heat-count]').textContent = score(card);
-      button.querySelector('[data-like-text]').textContent = liked ? '已赞' : '点赞';
-    });
-    if (focused && list.contains(focused) && document.activeElement !== focused) {
-      focused.focus({ preventScroll: true });
+  async function refresh() {
+    const current = ++revision;
+    try {
+      const data = await read(endpoint, { headers: { 'X-PathOmics-Voter': voter } });
+      if (current !== revision || pending) return;
+      counts = data.counts;
+      liked = new Set(data.liked);
+      ready = true;
+      status.textContent = '全站点赞 · 无需登录';
+      render();
+    } catch {
+      if (current === revision) status.textContent = '共享热度暂时无法更新';
     }
   }
 
   for (const card of cards) {
-    card.querySelector('[data-like]').addEventListener('click', () => {
-      const detail = card.dataset.detail;
-      if (likes.has(detail)) likes.delete(detail);
-      else likes.add(detail);
-      try {
-        localStorage.setItem(storageKey, JSON.stringify([...likes]));
-      } catch {
-        // The vote still applies for the current page when storage is unavailable.
-      }
+    card.querySelector('[data-like]').addEventListener('click', async () => {
+      if (!ready || pending) return;
+      const id = card.dataset.detail;
+      pending = { id, liked: !liked.has(id) };
+      ++revision;
       render();
+      try {
+        const data = await read(endpoint, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'X-PathOmics-Voter': voter },
+          body: JSON.stringify({ card: id, liked: pending.liked }),
+        });
+        counts = data.counts;
+        liked = new Set(data.liked);
+        status.textContent = '全站点赞 · 无需登录';
+      } catch {
+        status.textContent = '点赞未同步，请稍后重试';
+      } finally {
+        pending = null;
+        render();
+      }
     });
   }
 
-  window.addEventListener('storage', (event) => {
-    if (event.key === storageKey || event.key === null) {
-      likes = readLikes();
-      render();
-    }
-  });
-
   render();
-  fetch('heat.json', { cache: 'no-store' })
-    .then((response) => {
-      if (!response.ok) throw new Error('Heat data unavailable');
-      return response.json();
-    })
-    .then((heat) => {
-      for (const card of cards) {
-        const detail = card.dataset.detail;
-        if (Number.isInteger(heat[detail]) && heat[detail] >= 0) sharedCounts.set(detail, heat[detail]);
-      }
-      render();
-    })
-    .catch(() => {
-      document.querySelector('[data-heat-status]').textContent = '全站热度暂不可用；当前仅显示本浏览器的点赞';
-    });
+  read('heat.json').then((data) => { history = data; render(); }).catch(() => {});
+  read('votes-config.json').then(({ endpoint: configured }) => {
+    if (!configured) throw new Error('Vote endpoint unavailable');
+    endpoint = new URL('/votes', configured).href;
+    try {
+      voter = localStorage.getItem(storageKey) || crypto.randomUUID();
+      localStorage.setItem(storageKey, voter);
+    } catch {
+      voter ||= crypto.randomUUID();
+    }
+    refresh();
+    setInterval(() => {
+      if (!document.hidden && !pending) refresh();
+    }, 10000);
+  }).catch(() => {
+    status.textContent = '共享点赞服务待启用';
+  });
 })();
