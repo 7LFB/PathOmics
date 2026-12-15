@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从病理图像中提取伪时间</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #242424; font: 16px/1.7 system-ui, sans-serif; }
+  main { max-width: 56rem; margin: auto; padding: 2.5rem 1.25rem 3rem; }
+  .dots { display: flex; align-items: center; gap: 5px; margin-bottom: 1rem; height: 12px; }
+  .dots i { display: block; width: 5px; height: 5px; background: #a5414e; border-radius: 50%; }
+  .dots i:nth-child(2) { width: 8px; height: 7px; background: #b35661; }
+  .dots i:nth-child(3) { width: 4px; height: 4px; align-self: flex-end; }
+  h1 { font-size: clamp(1.65rem, 4vw, 2.2rem); line-height: 1.25; margin: 0 0 1rem; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 .6rem; }
+  p { margin: .8rem 0; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #ddd; padding: .6rem .65rem; }
+  th:first-child, td:first-child { min-width: 5.2em; }
+  .flow { margin: .8rem 0; }
+  .flow ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .55rem; padding: 0; margin: .2rem 0; list-style: none; }
+  .flow li + li::before { content: "→"; margin-right: .55rem; color: #555; }
+  @media (max-width: 34rem) {
+    .flow ol { flex-direction: column; }
+    .flow li + li::before { content: "↓"; }
+    th, td { padding: .45rem .35rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<h1>从病理图像中提取伪时间</h1>
+<p><strong>总科学问题：静态病理图像中的形态差异能否排成一条具有生物学意义的状态轨迹，并为病人预后预测提供额外信息？</strong></p>
+<p>我们已有四个 TCGA 癌症队列的病理图像和四种图像 embedding。受空间转录组伪时间分析启发，我们希望用图像表征推断形态状态的相对顺序。这里的伪时间表示样本在状态轴上的位置，单位是相对坐标。请选择以下一个方向独立开展。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>方向 A · 给切片内的局部区域排序</th><th>方向 B · 给同一癌种的病人排序</th></tr></thead>
+<tbody><tr><td><strong>研究问题</strong></td><td>同一肿瘤内部的局部形态能否沿某一过程有序变化，例如从高分化到低分化？</td><td>不同病人的基线病理图像能否定位到一条共享的疾病形态状态轴上？</td></tr>
+<tr><td><strong>输入</strong></td><td>图块 embedding、图块坐标、切片和病人 ID。有细胞级 embedding 时，可把单位改为细胞。</td><td>基线切片 embedding、切片和病人 ID。若只有图块 embedding，先探索如何聚合成切片表征，并固定多张切片的病人级汇总规则。</td></tr>
+<tr><td><strong>输出</strong></td><td>每个图块或细胞的伪时间、切片热图、沿轴的代表图块，以及每位病人的分布特征，例如高分区域占比。</td><td>每张切片在参考轴上的坐标、沿轴的代表切片，以及每位病人的一个伪时间坐标。</td></tr>
+<tr><td><strong>最小实验</strong></td><td>选一个癌种和一个具体形态过程，在训练病人的图块上建立共享参考轴。把留出病人的图块投影上去，绘制热图并汇总到病人级。</td><td>选一个癌种，在训练病人的基线图像上建立参考轴。把留出病人投影上去，沿轴抽看代表切片，并检查同一期患者能否进一步区分。</td></tr>
+</tbody></table></div>
+<h2>同一张切片里的排序，与不同病人之间的排序</h2>
+<section class="flow" aria-label="A · 切片内"><strong>A · 切片内</strong><ol><li>同一张切片里的图块</li><li>沿局部形态轴排序</li><li>映射回切片，形成热图</li><li>汇总为病人特征</li></ol></section><section class="flow" aria-label="B · 病人之间"><strong>B · 病人之间</strong><ol><li>不同病人的基线切片</li><li>沿队列形态轴排序</li><li>每位病人获得一个状态坐标</li></ol></section>
+<h2>方法由你探索</h2>
+<p>先用<strong>一个队列、两种 embedding</strong>跑通流程。用 PCA 第一主成分作为简单排序基线，再自行选择一种方法，例如主曲线或扩散伪时间。你可以重点研究距离度量、图块聚合、轨迹形状或起点选择。比较不同 embedding 和重复抽样下的排序是否一致，再利用其余队列和 embedding 检验哪些结果可以复现。若观察到明显分支，可以检验单条轴是否足以描述数据。</p>
+<h2>怎样判断结果有价值？</h2>
+<p><strong>生物学意义</strong>取决于留出样本上的独立证据。先写下预期的形态过程，再选择对应的验证材料。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>方向</th><th>在留出样本上检查什么</th></tr></thead>
+<tbody><tr><td><strong>A · 局部状态</strong></td><td>让阅片者在看不到分数的情况下标注分化程度，检查它是否随伪时间有序变化。有配准的空间转录组时，可在匹配区域比较图像与表达伪时间。</td></tr>
+<tr><td><strong>B · 病人状态</strong></td><td>比较坐标与病理分级或临床分期的关系。有配对样本时，可检查坐标是否沿预期方向变化。</td></tr>
+</tbody></table></div>
+<p>用于确定轨迹起点的标签之外，还需有独立证据。抽看轴两端和中间的原图，检查排序是否主要由染色、取材中心或组织组成驱动。</p>
+<p><strong>预后增益</strong>看加入伪时间后，同一批留出病人的预测有没有改善。</p>
+<section class="flow" aria-label="预后模型比较"><strong>预后模型比较</strong><ol><li>模型 1 · 临床变量</li><li>模型 2 · 加入常规图像特征</li><li>模型 3 · 再加入伪时间特征</li></ol></section>
+<p>临床变量可包括分期，常规图像特征可用图块均值池化或原始切片 embedding。预先选择总生存期（OS）或无进展间期（PFI），保留删失信息。<strong>主要结果是模型 3 相比模型 2 的 C-index 增量及置信区间。</strong> 按病人划分训练集和测试集，在训练集拟合轨迹并调参，再把留出病人投影到固定的轴上。生存结局仅用于下游预后分析。</p>
+<p><strong>交付物</strong>是一条可投影到新样本的轨迹、带原图示例的可视化，以及一张比较排序稳定性、生物学一致性和预后增益的结果表。若只有预后增益，结果可解释为候选影像预后特征。若只有生物学一致性，结果可解释为可复现的形态状态轴。</p>
+</main>
+</body>
+</html>
