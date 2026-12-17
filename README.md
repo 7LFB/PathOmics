@@ -21,4 +21,11 @@
 - 揭榜项目卡片在 `docs/cards/projects/`，知识卡片在 `docs/cards/knowledge/`。每张卡片对应一个 Markdown 文件。
 - 按现有文件的格式填写一级标题、摘要和元数据。项目卡片填写分类、详情地址、奖金、目标和周期。新增卡片时，在 `docs/challenges/` 或 `docs/knowledge/` 添加对应详情页。
 - GitHub Pages 构建会自动生成卡片榜单。要本地预览，在仓库根目录运行 `python3 scripts/build_cards.py` 和 `python3 -m http.server --directory docs 8000`。
-- 卡片热度为 GitHub Discussions 的全站历史反应数加上当前浏览器的点赞。点击卡片按钮可直接点赞或撤回，新增点赞保存在浏览器中。
+- 卡片热度为 GitHub Discussions 历史反应和 Cloudflare Workers 共享点赞之和。卡片的心形按钮可直接点赞或撤回。
+
+
+## 发布共享点赞
+
+1. 在 Cloudflare 账户启用 Workers 和 `workers.dev`。在 GitHub 仓库 Actions 配置中添加变量 `CLOUDFLARE_ACCOUNT_ID` 和 Secret `CLOUDFLARE_API_TOKEN`。令牌应限于目标 Cloudflare 账户的 Workers 部署权限。
+2. 在 Actions 手动运行 `Deploy PathOmics votes Worker`。把部署输出的 Worker HTTPS 地址保存为 GitHub Actions 变量 `PATHOMICS_VOTES_URL`。
+3. 手动运行 `Build and deploy PathOmics`。页面会在点赞后立即更新数字，并每 10 秒刷新其他访客的点赞。
