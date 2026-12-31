@@ -4,7 +4,8 @@ from pathlib import Path
 import re
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
-FIELDS = {"分类", "详情", "目标", "奖金", "周期"}
+FIELDS = {"分类", "详情", "负责人", "输入", "输出", "目标", "奖金", "周期"}
+META_ORDER = ("负责人", "输入", "输出", "奖金", "目标", "周期")
 
 
 def card_markup(path, section):
@@ -26,10 +27,13 @@ def card_markup(path, section):
     description = escape(" ".join(summary.split()))
     meta = "".join(
         f"<div><dt>{key}</dt><dd>{escape(fields[key])}</dd></div>"
-        for key in ("奖金", "目标", "周期") if key in fields
+        for key in META_ORDER if key in fields
     )
-    if section == "projects" and not all(key in fields for key in ("奖金", "目标", "周期")):
-        raise ValueError(f"{path}: project cards require 奖金、目标、周期")
+    if section == "projects":
+        has_challenge = all(key in fields for key in ("奖金", "目标", "周期"))
+        has_breakdown = all(key in fields for key in ("负责人", "输入", "输出"))
+        if not (has_challenge or has_breakdown):
+            raise ValueError(f"{path}: project cards require 奖金、目标、周期 or 负责人、输入、输出")
     return href, f"""<li class="ranked-card" data-detail="{href}">
   <span class="card-rank" data-card-rank aria-hidden="true"></span>
   <div class="card-content">
