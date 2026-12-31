@@ -85,7 +85,7 @@
       <h1 class="rv">${esc(DECK.title)}</h1>
       <div class="sub rv d1">${esc(DECK.subtitle)}</div>
       <div class="title-rule rv d1"></div>
-      <div class="title-meta rv d2"><b>${esc(DECK.author)}</b> · ${esc(DECK.date)}</div>
+      <div class="title-meta rv d2"><b>${esc(DECK.author)}</b>${DECK.date ? ` · ${esc(DECK.date)}` : ''}</div>
       ${DECK.note ? `<div class="title-note rv d2">${esc(DECK.note)}</div>` : ''}
     </div></section>`);
     deck.appendChild(cover);
@@ -412,7 +412,7 @@
       cover.background = { color: 'FFFFFF' };
       cover.addText(DECK.title, { x: 0.6, y: 2.2, w: 12.1, h: 1.0, fontSize: 34, bold: true, color: '1A4A8A', fontFace: 'Arial', align: 'center' });
       cover.addText(DECK.subtitle, { x: 0.8, y: 3.3, w: 11.7, h: 0.7, fontSize: 16, color: '55616F', fontFace: 'Arial', align: 'center' });
-      cover.addText(`${DECK.author} · ${DECK.date}`, { x: 0.8, y: 4.3, w: 11.7, h: 0.45, fontSize: 12.5, color: '7F8C9A', fontFace: 'Arial', align: 'center' });
+      cover.addText([DECK.author, DECK.date].filter(Boolean).join(' · '), { x: 0.8, y: 4.3, w: 11.7, h: 0.45, fontSize: 12.5, color: '7F8C9A', fontFace: 'Arial', align: 'center' });
 
       let page = 1;
       for (const t of DECK.slides) {
