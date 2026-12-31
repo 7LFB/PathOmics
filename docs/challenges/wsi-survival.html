@@ -26,19 +26,18 @@
 
   <script>
     window.DECK = {
-      brand: "病理伪时间三尺度探索 · 李阳",
+      brand: "病理伪时间三尺度探索",
       title: "病理伪时间与疾病进展的三尺度探索",
       subtitle: "围绕肿瘤内部异质性、跨病人共享状态谱与纵向时间演化，探索可验证的病理形态状态排序",
-      author: "课题指导：李阳 · 计算病理",
-      date: "2026 年",
+      author: "PathOmics · 计算病理",
       slides: [
         {
           type: "custom",
-          title: "总科学问题：从三个尺度刻画肿瘤形态的进展顺序",
+          title: "总科学问题：病理伪时间的三个研究尺度",
           pptLines: [
             "总科学问题：肿瘤进展伴随分化、组织结构与微环境变化。怎样从常规病理切片在肿瘤内部、跨病人和纵向时间三个尺度上排成具有生物学意义的状态顺序，并检验其预后价值？",
             "尺度 1 · 肿瘤内部（Within tumors）：同一切片内多种形态状态如何共存并发生空间过渡？（代表研究：SPARK）",
-            "尺度 2 · 跨病人（Across patients）：不同病人之间反复出现哪些共享的形态状态谱？（代表研究：Vig et al. 2026、SpaTIE）",
+            "尺度 2 · 跨病人（Across patients）：不同病人之间反复出现哪些共享的形态状态谱？（代表研究：Vig et al. (2026)、SpaTIE）",
             "尺度 3 · 纵向时间（Longitudinal）：随着时间推移，疾病形态状态如何真实演进？（代表研究：TimeAx）"
           ],
           html: `
@@ -58,7 +57,7 @@
                 </li>
                 <li>
                   <h3>Across patients · 跨病人共享状态谱</h3>
-                  <p>队列级形态谱刻画病人间差异：同一癌种的不同病人之间反复出现哪些共享形态状态？（参考：<a href="https://arxiv.org/abs/2601.21334" target="_blank" rel="noopener noreferrer">Vig et al. 2026 ↗</a>、<a href="https://arxiv.org/abs/2608.17337" target="_blank" rel="noopener noreferrer">SpaTIE ↗</a>）</p>
+                  <p>队列级形态谱刻画病人间差异：同一癌种的不同病人之间反复出现哪些共享形态状态？（参考：<a href="https://arxiv.org/abs/2601.21334" target="_blank" rel="noopener noreferrer">Vig et al. (2026) ↗</a>、<a href="https://arxiv.org/abs/2608.17337" target="_blank" rel="noopener noreferrer">SpaTIE ↗</a>）</p>
                 </li>
                 <li>
                   <h3>Longitudinal · 纵向时间演化</h3>
@@ -76,7 +75,7 @@
             [
               "肿瘤内部<br><span style=\"font-weight:400;color:var(--muted)\">Within tumors</span>",
               "同一切片内的多种形态状态如何共存与空间过渡？",
-              "组内 <a href=\"https://portal.gdc.cancer.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">TCGA</a> 切片图块与坐标 <code>(x, y)</code>（可辅以 <a href=\"https://www.10xgenomics.com/datasets\" target=\"_blank\" rel=\"noopener noreferrer\">10x Visium/Xenium</a> 配准切片作表达校验）。选一癌种建共享局部轴，投影留出病人画切片热图并汇总到病人级。",
+              "组内 <a href=\"https://portal.gdc.cancer.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">TCGA</a> 切片图块与坐标 <code>(x, y)</code>（可辅以 <a href=\"https://www.10xgenomics.com/datasets\" target=\"_blank\" rel=\"noopener noreferrer\">10x Visium / Xenium</a> 配准切片作表达校验）；选一癌种建共享局部轴，投影留出病人画切片热图并汇总到病人级。",
               "<a style=\"white-space:nowrap\" href=\"https://doi.org/10.1038/s41591-026-04357-y\" target=\"_blank\" rel=\"noopener noreferrer\">SPARK ↗</a>"
             ],
             [
@@ -88,18 +87,18 @@
             [
               "纵向时间<br><span style=\"font-weight:400;color:var(--muted)\">Longitudinal</span>",
               "随着真实时间推移，疾病形态状态如何变化？",
-              "可先用 TimeAx 公开膀胱癌复发队列（<a href=\"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128959\" target=\"_blank\" rel=\"noopener noreferrer\"><code>GSE128959</code></a>）演练纵向轴构建与向 TCGA 静态队列投影；病理切片探索可用 <a href=\"https://portal.gdc.cancer.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">TCGA</a> 同一病人原发-复发配对切片及 <a href=\"https://www.synapse.org/Synapse:syn17038081\" target=\"_blank\" rel=\"noopener noreferrer\">GLASS</a> 纵向队列。",
+              "可先用 TimeAx 公开膀胱癌复发队列（<a href=\"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128959\" target=\"_blank\" rel=\"noopener noreferrer\"><code>GSE128959</code></a>）演练纵向轴构建与向静态队列迁移；病理切片探索可用 <a href=\"https://portal.gdc.cancer.gov/\" target=\"_blank\" rel=\"noopener noreferrer\">TCGA</a> 同一病人原发-复发配对切片及 <a href=\"https://www.synapse.org/Synapse:syn17038081\" target=\"_blank\" rel=\"noopener noreferrer\">GLASS</a> 纵向队列。",
               "<a style=\"white-space:nowrap\" href=\"https://www.nature.com/articles/s41467-023-42354-8\" target=\"_blank\" rel=\"noopener noreferrer\">TimeAx ↗</a>"
             ]
           ]
         },
         {
           type: "custom",
-          title: "方法由你探索：三条路线起步思路",
+          title: "方法由你探索：三条路线起步流程",
           pptLines: [
-            "路线 1 · 肿瘤内部：用组内 TCGA 切片图块 embedding + 坐标起步（可辅以 Visium/Xenium 配准切片），先跑 PCA 第一主成分基线，再探索扩散伪时间、主曲线、分支检测或空间邻域约束。",
+            "路线 1 · 肿瘤内部：用组内 TCGA 切片图块 embedding + 坐标起步（可辅以 10x Visium / Xenium 配准切片），先跑 PCA 第一主成分基线，再探索扩散伪时间、主曲线、分支检测或空间邻域约束。",
             "路线 2 · 跨病人：快速练手可用 SPIDER 公开 H&E 进展图块集，队列实验用组内 TCGA（如 UCEC/UCS）基线切片与临床随访，固定聚合规则后探索流形排序与共享状态谱。",
-            "路线 3 · 纵向时间：方法演练可先用 TimeAx 公开膀胱癌复发队列（GSE128959）跑通纵向轴并向 TCGA 投影，切片探索从 TCGA 同一病人原发-复发配对切片与 GLASS 纵向队列起步。"
+            "路线 3 · 纵向时间：方法演练可先用 TimeAx 公开膀胱癌复发队列（GSE128959）跑通纵向轴并向静态队列迁移，切片探索从 TCGA 同一病人原发-复发配对切片与 GLASS 纵向队列起步。"
           ],
           html: `
             <div data-fig-stage>
@@ -182,7 +181,7 @@
                 </div>
                 <div class="arch-footnotes">
                   <div class="arch-note-item">
-                    <h4>示例数据与起步（<a href="https://arxiv.org/abs/2601.21334" target="_blank" rel="noopener noreferrer">Vig et al. 2026 ↗</a> / <a href="https://arxiv.org/abs/2608.17337" target="_blank" rel="noopener noreferrer">SpaTIE ↗</a>）</h4>
+                    <h4>示例数据与起步（<a href="https://arxiv.org/abs/2601.21334" target="_blank" rel="noopener noreferrer">Vig et al. (2026) ↗</a> / <a href="https://arxiv.org/abs/2608.17337" target="_blank" rel="noopener noreferrer">SpaTIE ↗</a>）</h4>
                     <p>快速练手可用 <a href="https://github.com/HistAI/SPIDER" target="_blank" rel="noopener noreferrer">SPIDER</a> 公开 H&amp;E 进展图块集（自带腺瘤→腺癌、原位→浸润鳞癌阶梯标签）；队列实验用组内 <a href="https://portal.gdc.cancer.gov/" target="_blank" rel="noopener noreferrer">TCGA</a>（如 UCEC/UCS）基线切片与临床随访验证跨病人状态谱。</p>
                   </div>
                   <div class="arch-note-item">
@@ -223,7 +222,7 @@
                 <div class="arch-footnotes">
                   <div class="arch-note-item">
                     <h4>示例数据与起步（<a href="https://www.nature.com/articles/s41467-023-42354-8" target="_blank" rel="noopener noreferrer">TimeAx ↗</a>）</h4>
-                    <p>方法演练可先用 TimeAx 公开的膀胱癌多时点复发队列（<a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128959" target="_blank" rel="noopener noreferrer"><code>GSE128959</code></a>）跑通纵向轴并向 TCGA 静态队列投影；病理切片探索可从 <a href="https://portal.gdc.cancer.gov/" target="_blank" rel="noopener noreferrer">TCGA</a> 同一病人的原发-复发配对切片及 <a href="https://www.synapse.org/Synapse:syn17038081" target="_blank" rel="noopener noreferrer">GLASS</a> 队列起步。</p>
+                    <p>方法演练可先用 TimeAx 公开的膀胱癌多时点复发队列（<a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128959" target="_blank" rel="noopener noreferrer"><code>GSE128959</code></a>）跑通纵向轴并向静态队列迁移；病理切片探索可从 <a href="https://portal.gdc.cancer.gov/" target="_blank" rel="noopener noreferrer">TCGA</a> 同一病人的原发-复发配对切片及 <a href="https://www.synapse.org/Synapse:syn17038081" target="_blank" rel="noopener noreferrer">GLASS</a> 队列起步。</p>
                   </div>
                   <div class="arch-note-item">
                     <h4>可重点研究的问题</h4>
